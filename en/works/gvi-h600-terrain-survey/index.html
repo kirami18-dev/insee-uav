@@ -775,18 +775,18 @@ Coming Soon · Awaiting data
 </div>
 <div class="section-label">Mission Gallery</div>
 <div class="gallery">
-    <div onclick="openLightbox('/images/work/Insee250%2BH600/Insee250%2BH600-2.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img src="/images/work/Insee250%2BH600/Insee250%2BH600-2.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
-    <div onclick="openLightbox('/images/work/Insee250%2BH600/Insee250%2BH600-3.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img src="/images/work/Insee250%2BH600/Insee250%2BH600-3.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
-    <div onclick="openLightbox('/images/work/Insee250%2BH600/Insee250%2BH600-4.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img src="/images/work/Insee250%2BH600/Insee250%2BH600-4.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
-    <div onclick="openLightbox('/images/work/Insee250%2BH600/Insee250%2BH600-5.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img src="/images/work/Insee250%2BH600/Insee250%2BH600-5.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
-    <div onclick="openLightbox('/images/work/Insee250%2BH600/Insee250%2BH600-6.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img src="/images/work/Insee250%2BH600/Insee250%2BH600-6.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
+    <div onclick="openLightbox('/images/work/Insee250%2BH600/Insee250%2BH600-2.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img loading="lazy" decoding="async" src="/images/work/Insee250%2BH600/Insee250%2BH600-2.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
+    <div onclick="openLightbox('/images/work/Insee250%2BH600/Insee250%2BH600-3.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img loading="lazy" decoding="async" src="/images/work/Insee250%2BH600/Insee250%2BH600-3.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
+    <div onclick="openLightbox('/images/work/Insee250%2BH600/Insee250%2BH600-4.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img loading="lazy" decoding="async" src="/images/work/Insee250%2BH600/Insee250%2BH600-4.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
+    <div onclick="openLightbox('/images/work/Insee250%2BH600/Insee250%2BH600-5.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img loading="lazy" decoding="async" src="/images/work/Insee250%2BH600/Insee250%2BH600-5.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
+    <div onclick="openLightbox('/images/work/Insee250%2BH600/Insee250%2BH600-6.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img loading="lazy" decoding="async" src="/images/work/Insee250%2BH600/Insee250%2BH600-6.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
 </div>
 <div class="cta-row">
 <a href="/en/products/gvi/h600/" class="btn btn-primary">View payload <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span></a>
 <a href="/en/" class="btn btn-outline">Back to Home</a>
 </div>
 </main>
-<div id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" src=""/></div>
+<div id="lightbox" onclick="this.classList.remove('open')"><img loading="lazy" decoding="async" id="lightbox-img" src=""/></div>
 <script>
 function openLightbox(src) { document.getElementById('lightbox-img').src=src; document.getElementById('lightbox').classList.add('open'); }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').classList.remove('open');});
@@ -796,7 +796,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementB
 <div class="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
 <aside class="mobile-drawer" id="mobile-drawer">
   <div class="mobile-drawer-header">
-    <img alt="INSEE UAV" src="/images/logo-insee.png"/>
+    <img loading="lazy" decoding="async" alt="INSEE UAV" src="/images/logo-insee.png"/>
     <button class="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Close menu">
       <span class="material-symbols-outlined">close</span>
     </button>

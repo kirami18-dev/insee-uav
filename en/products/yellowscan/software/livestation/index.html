@@ -1186,7 +1186,7 @@ Request Demo
           <div style="display: flex; align-items: center; justify-content: center; padding: 40px; position: relative;">
             <!-- Glow effect -->
             <div style="position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(242,169,0,0.12) 0%, transparent 70%);"></div>
-            <img src="/images/payloads/yellowscan/livestation-screenshot.png"
+            <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/livestation-screenshot.webp"
                  style="max-width: 100%; max-height: 380px; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(0 20px 60px rgba(242,169,0,0.2));"
                  alt="YellowScan LiveStation"/>
           </div>
@@ -1324,7 +1324,7 @@ Request Demo
 <!-- ==================== FOOTER ==================== -->
 <footer class="bg-[#0A1628] border-t border-white/10 py-12">
 <div class="max-w-[1440px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
-<img alt="INSEE UAV Logo" class="h-8 opacity-50" src="/images/logo-insee.png"/>
+<img loading="lazy" decoding="async" alt="INSEE UAV Logo" class="h-8 opacity-50" src="/images/logo-insee.png"/>
 <div class="text-center space-y-1">
 <p class="text-[10px] text-white/40 uppercase tracking-widest">© 2026 INSEE UAV CO., LTD. ALL RIGHTS RESERVED. ENGINEERED IN THAILAND.</p>
 <p class="text-[10px] text-[#4FC3F7]/70 uppercase tracking-widest">Operated by Thai Sky Vision Co., Ltd. — Official YellowScan Distributor in Thailand</p>
@@ -1448,7 +1448,7 @@ if (window.netlifyIdentity) {
 <div class="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
 <aside class="mobile-drawer" id="mobile-drawer">
   <div class="mobile-drawer-header">
-    <img alt="INSEE UAV" src="/images/logo-insee.png"/>
+    <img loading="lazy" decoding="async" alt="INSEE UAV" src="/images/logo-insee.png"/>
     <button class="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Close menu">
       <span class="material-symbols-outlined">close</span>
     </button>
