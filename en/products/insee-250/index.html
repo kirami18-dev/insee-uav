@@ -1176,7 +1176,7 @@ Request Demo
             </div>
             <!-- Payload floating preview (inside scene) -->
             <div id="cfg-payload-float" style="position: absolute; bottom: 70px; right: 30px; width: 110px; height: 110px; background: rgba(255,255,255,0.92); border: 1px solid rgba(0,132,200,0.25); border-radius: 0; padding: 8px; box-shadow: 0 8px 24px rgba(0,132,200,0.18); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; transition: opacity 0.3s; pointer-events: none;">
-              <img id="cfg-payload-img" src="/images/payloads/yellowscan/mapper-plus-product.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;"/>
+              <img loading="lazy" decoding="async" id="cfg-payload-img" src="/images/payloads/yellowscan/mapper-plus-product.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;"/>
             </div>
             <!-- Loading hint -->
             <div id="cfg-loading" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: var(--blue); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">
@@ -1191,35 +1191,35 @@ Request Demo
             <!-- Thumbnail grid 3x2 -->
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
               <button type="button" class="cfg-thumb cfg-thumb-active" data-cfg="0" onclick="cfgSelect(0)" style="background: var(--white); border: 2px solid var(--blue); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,132,200,0.15);">
-                <img src="/images/payloads/yellowscan/mapper-plus-product.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/mapper-plus-product.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
                 <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">Mapper+</span>
               </button>
               <button type="button" class="cfg-thumb" data-cfg="1" onclick="cfgSelect(1)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; ">
-                <img src="/images/payloads/yellowscan/mapper-ultra-product.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/mapper-ultra-product.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
                 <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">Mapper Ultra</span>
               </button>
               <button type="button" class="cfg-thumb" data-cfg="2" onclick="cfgSelect(2)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; ">
-                <img src="/images/payloads/riebo-d2m/riebo-d2m-main-photo.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <img loading="lazy" decoding="async" src="/images/payloads/riebo-d2m/riebo-d2m-main-photo.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
                 <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">Riebo D2M</span>
               </button>
               <button type="button" class="cfg-thumb" data-cfg="3" onclick="cfgSelect(3)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; ">
-                <img src="/images/payloads/riebo-r6p.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <img loading="lazy" decoding="async" src="/images/payloads/riebo-r6p.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
                 <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">Riebo R6P</span>
               </button>
               <button type="button" class="cfg-thumb" data-cfg="4" onclick="cfgSelect(4)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; ">
-                <img src="/images/payloads/is-tr-50.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <img loading="lazy" decoding="async" src="/images/payloads/is-tr-50.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
                 <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">IS-TR-50</span>
               </button>
               <button type="button" class="cfg-thumb" data-cfg="5" onclick="cfgSelect(5)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s;">
-                <img src="/images/payloads/yellowscan/mapper-plus-oem-product.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/mapper-plus-oem-product.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
                 <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">Mapper+ OEM VC</span>
               </button>
               <button type="button" class="cfg-thumb" data-cfg="6" onclick="cfgSelect(6)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s;">
-                <img src="/images/payloads/yellowscan/surveyor-ultra-iii-oem-product.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/surveyor-ultra-iii-oem-product.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
                 <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">Surveyor Ultra</span>
               </button>
               <button type="button" class="cfg-thumb" data-cfg="7" onclick="cfgSelect(7)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s;">
-                <img src="/images/payloads/rededge-p.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <img loading="lazy" decoding="async" src="/images/payloads/rededge-p.png" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
                 <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">RedEdge-P</span>
               </button>
             </div>
@@ -1498,7 +1498,7 @@ Request Demo
       <div class="section-label"><div class="card-label">Brochure</div></div>
       <div style="background: var(--white); border: 1px solid var(--border); padding: 44px; display: flex; flex-wrap: wrap; gap: 44px; align-items: center;">
         <a href="/images/products/insee-250/brochure.pdf" target="_blank" style="flex: 0 0 auto; width: 280px; max-width: 100%; display: block; border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(0,132,200,0.15); transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
-          <img src="/images/products/insee-250/brochure-cover.jpg" alt="INSEE-250 Brochure Cover" style="width: 100%; display: block;"/>
+          <img loading="lazy" decoding="async" src="/images/products/insee-250/brochure-cover.jpg" alt="INSEE-250 Brochure Cover" style="width: 100%; display: block;"/>
         </a>
         <div style="flex: 1; min-width: 280px;">
           <h2 style="font-size: 30px; font-weight: 800; color: var(--navy); margin-bottom: 12px; letter-spacing: -0.5px;">INSEE-250 Product Brochure</h2>
@@ -1520,11 +1520,11 @@ Request Demo
         <!-- Work 1: Riebo D2M -->
         <div class="work-card">
           <div class="work-image-grid">
-            <img src="/images/products/Riebo-D2M-1-INSEE-250.jpg" alt="INSEE-250 + Riebo D2M"/>
-            <img src="/images/work/Insee250%2BRiebo-D2M/Insee250%2BRiebo-D2M-1.png" alt="Result 1"/>
-            <img src="/images/work/Insee250%2BRiebo-D2M/Insee250%2BRiebo-D2M-3.png" alt="Result 2"/>
-            <img src="/images/products/Riebo-D2M-2-INSEE-250.jpg" alt="Riebo D2M"/>
-            <img src="/images/work/Insee250%2BRiebo-D2M/Insee250%2BRiebo-D2M-5.png" alt="Result 3"/>
+            <img loading="lazy" decoding="async" src="/images/products/Riebo-D2M-1-INSEE-250.jpg" alt="INSEE-250 + Riebo D2M"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250%2BRiebo-D2M/Insee250%2BRiebo-D2M-1.jpg" alt="Result 1"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250%2BRiebo-D2M/Insee250%2BRiebo-D2M-3.jpg" alt="Result 2"/>
+            <img loading="lazy" decoding="async" src="/images/products/Riebo-D2M-2-INSEE-250.jpg" alt="Riebo D2M"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250%2BRiebo-D2M/Insee250%2BRiebo-D2M-5.jpg" alt="Result 3"/>
           </div>
           <div class="work-body">
             <p class="work-tag">Oblique Photogrammetry</p>
@@ -1541,11 +1541,11 @@ Request Demo
         <!-- Work 2: CHC AA10 -->
         <div class="work-card">
           <div class="work-image-grid">
-            <img src="/images/products/CHC-AA10-1-INSEE-250.jpg" alt="INSEE-250 + AA10"/>
-            <img src="/images/work/Insee250-AA10/Insee250-AA10-1.png" alt="Result 1"/>
-            <img src="/images/work/Insee250-AA10/Insee250-AA10-3.png" alt="Result 2"/>
-            <img src="/images/products/CHC-AA10-GCS.jpg" alt="GCS"/>
-            <img src="/images/work/Insee250-AA10/Insee250-AA10-5.png" alt="Result 3"/>
+            <img loading="lazy" decoding="async" src="/images/products/CHC-AA10-1-INSEE-250.jpg" alt="INSEE-250 + AA10"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250-AA10/Insee250-AA10-1.jpg" alt="Result 1"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250-AA10/Insee250-AA10-3.jpg" alt="Result 2"/>
+            <img loading="lazy" decoding="async" src="/images/products/CHC-AA10-GCS.jpg" alt="GCS"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250-AA10/Insee250-AA10-5.jpg" alt="Result 3"/>
           </div>
           <div class="work-body">
             <p class="work-tag">LiDAR + RGB Survey</p>
@@ -1562,11 +1562,11 @@ Request Demo
         <!-- Work 3: YS Mapper+ -->
         <div class="work-card">
           <div class="work-image-grid">
-            <img src="/images/payloads/yellowscan/mapper-plus-product.png" alt="INSEE-250 + Mapper+"/>
-            <img src="/images/work/Insee250%2BMapper%2B/Insee250%2BMapper%2B-1.png" alt="Golf Course 1"/>
-            <img src="/images/work/Insee250%2BMapper%2B/Insee250%2BMapper%2B-3.png" alt="Golf Course 2"/>
-            <img src="/images/work/Insee250%2BMapper%2B/Insee250%2BMapper%2B-5.png" alt="Golf Course 3"/>
-            <img src="/images/work/Insee250%2BMapper%2B/Insee250%2BMapper%2B-7.png" alt="Golf Course 4"/>
+            <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/mapper-plus-product.png" alt="INSEE-250 + Mapper+"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250%2BMapper%2B/Insee250%2BMapper%2B-1.jpg" alt="Golf Course 1"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250%2BMapper%2B/Insee250%2BMapper%2B-3.jpg" alt="Golf Course 2"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250%2BMapper%2B/Insee250%2BMapper%2B-5.jpg" alt="Golf Course 3"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250%2BMapper%2B/Insee250%2BMapper%2B-7.jpg" alt="Golf Course 4"/>
           </div>
           <div class="work-body">
             <p class="work-tag">Long-Range LiDAR</p>
@@ -1586,11 +1586,11 @@ Request Demo
         <!-- Work 4: YS Surveyor Ultra 3 -->
         <div class="work-card">
           <div class="work-image-grid">
-            <img src="/images/payloads/yellowscan/surveyor-ultra3/YS-Ultra-OEM-1.png" alt="INSEE-250 + Surveyor Ultra 3"/>
-            <img src="/images/work/Insee250%2BSurveyorUltra3/Insee250%2BSurveyorUltra3-1.png" alt="Mission 1"/>
-            <img src="/images/payloads/yellowscan/surveyor-ultra3/YS-Ultra-OEM-2.png" alt="On INSEE-250"/>
-            <img src="/images/work/Insee250%2BSurveyorUltra3/Insee250%2BSurveyorUltra3-5.png" alt="Mission 2"/>
-            <img src="/images/payloads/yellowscan/surveyor-ultra3/YS-Ultra-OEM-3.png" alt="Installed"/>
+            <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/surveyor-ultra3/YS-Ultra-OEM-1.png" alt="INSEE-250 + Surveyor Ultra 3"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250%2BSurveyorUltra3/Insee250%2BSurveyorUltra3-1.jpg" alt="Mission 1"/>
+            <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/surveyor-ultra3/YS-Ultra-OEM-2.png" alt="On INSEE-250"/>
+            <img loading="lazy" decoding="async" src="/images/work/Insee250%2BSurveyorUltra3/Insee250%2BSurveyorUltra3-5.jpg" alt="Mission 2"/>
+            <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/surveyor-ultra3/YS-Ultra-OEM-3.png" alt="Installed"/>
           </div>
           <div class="work-body">
             <p class="work-tag">360° LiDAR · Lightweight OEM</p>
@@ -1613,7 +1613,7 @@ Request Demo
       <section class="card-gcs">
         <div class="gcs-strip-in">
           <div class="gcs-image-wrap">
-            <img src="/images/products/gcs/GCS.png" alt="INSEE-GCS-01"/>
+            <img loading="lazy" decoding="async" src="/images/products/gcs/GCS.png" alt="INSEE-GCS-01"/>
           </div>
           <div>
             <p class="gcs-pre">Ground Control Station · INSEE-GCS-01</p>
@@ -1658,7 +1658,7 @@ Request Demo
 <!-- ==================== FOOTER ==================== -->
 <footer style="background:#0A1628; padding: 48px 0; margin-top: 0;">
 <div class="max-w-[1440px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
-<img alt="INSEE UAV Logo" class="h-8 opacity-60" src="/images/logo-insee.png"/>
+<img loading="lazy" decoding="async" alt="INSEE UAV Logo" class="h-8 opacity-60" src="/images/logo-insee.png"/>
 <div class="text-center space-y-1">
 <p class="text-[10px] text-white/40 uppercase tracking-widest">© 2026 INSEE UAV CO., LTD. ALL RIGHTS RESERVED. ENGINEERED IN THAILAND.</p>
 <p class="text-[10px] text-[#4FC3F7]/70 uppercase tracking-widest">Operated by Thai Sky Vision Co., Ltd. — Official YellowScan Distributor in Thailand</p>
@@ -1781,7 +1781,7 @@ if (window.netlifyIdentity) {
 <div class="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
 <aside class="mobile-drawer" id="mobile-drawer">
   <div class="mobile-drawer-header">
-    <img alt="INSEE UAV" src="/images/logo-insee.png"/>
+    <img loading="lazy" decoding="async" alt="INSEE UAV" src="/images/logo-insee.png"/>
     <button class="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Close menu">
       <span class="material-symbols-outlined">close</span>
     </button>

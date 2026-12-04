@@ -1209,7 +1209,7 @@ Request Demo
           <div style="display: flex; align-items: center; justify-content: center; padding: 40px; position: relative;">
             <!-- Glow effect -->
             <div style="position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(242,169,0,0.12) 0%, transparent 70%);"></div>
-            <img src="/images/payloads/yellowscan/explorer-product.png"
+            <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/explorer-product.png"
                  style="max-width: 100%; max-height: 380px; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(0 20px 60px rgba(242,169,0,0.2));"
                  alt="YellowScan Explorer"/>
           </div>
@@ -1426,28 +1426,28 @@ Request Demo
       </div>
       <div class="card-specs">
         <div class="ref-gallery">
-          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-1.png')">
-            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-1.png" alt=" sample 1" loading="lazy"/>
+          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-1.jpg')">
+            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-1.jpg" alt=" sample 1" loading="lazy"/>
             <div class="ref-label"><div class="ref-title"> sample 1</div><div class="ref-sub">Explorer Point Cloud จาก YellowScan</div></div>
           </div>
-          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-2.png')">
-            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-2.png" alt=" sample 2" loading="lazy"/>
+          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-2.jpg')">
+            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-2.jpg" alt=" sample 2" loading="lazy"/>
             <div class="ref-label"><div class="ref-title"> sample 2</div><div class="ref-sub">Explorer Point Cloud จาก YellowScan</div></div>
           </div>
-          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-3.png')">
-            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-3.png" alt=" sample 3" loading="lazy"/>
+          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-3.jpg')">
+            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-3.jpg" alt=" sample 3" loading="lazy"/>
             <div class="ref-label"><div class="ref-title"> sample 3</div><div class="ref-sub">Explorer Point Cloud จาก YellowScan</div></div>
           </div>
-          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-4.png')">
-            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-4.png" alt=" sample 4" loading="lazy"/>
+          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-4.jpg')">
+            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-4.jpg" alt=" sample 4" loading="lazy"/>
             <div class="ref-label"><div class="ref-title"> sample 4</div><div class="ref-sub">Explorer Point Cloud จาก YellowScan</div></div>
           </div>
-          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-5.png')">
-            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-5.png" alt=" sample 5" loading="lazy"/>
+          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-5.jpg')">
+            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-5.jpg" alt=" sample 5" loading="lazy"/>
             <div class="ref-label"><div class="ref-title"> sample 5</div><div class="ref-sub">Explorer Point Cloud จาก YellowScan</div></div>
           </div>
-          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-6.png')">
-            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-6.png" alt=" sample 6" loading="lazy"/>
+          <div class="ref-tile" onclick="openLightbox('/images/vendor-samples/yellowscan/explorer/%20sample-6.jpg')">
+            <img src="/images/vendor-samples/yellowscan/explorer/%20sample-6.jpg" alt=" sample 6" loading="lazy"/>
             <div class="ref-label"><div class="ref-title"> sample 6</div><div class="ref-sub">Explorer Point Cloud จาก YellowScan</div></div>
           </div>
         </div>
@@ -1481,7 +1481,7 @@ Request Demo
 <!-- ==================== FOOTER ==================== -->
 <footer class="bg-[#0A1628] border-t border-white/10 py-12">
 <div class="max-w-[1440px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
-<img alt="INSEE UAV Logo" class="h-8 opacity-50" src="/images/logo-insee.png"/>
+<img loading="lazy" decoding="async" alt="INSEE UAV Logo" class="h-8 opacity-50" src="/images/logo-insee.png"/>
 <div class="text-center space-y-1">
 <p class="text-[10px] text-white/40 uppercase tracking-widest">© 2026 INSEE UAV CO., LTD. ALL RIGHTS RESERVED. ENGINEERED IN THAILAND.</p>
 <p class="text-[10px] text-[#4FC3F7]/70 uppercase tracking-widest">Operated by Thai Sky Vision Co., Ltd. — Official YellowScan Distributor in Thailand</p>
@@ -1605,7 +1605,7 @@ if (window.netlifyIdentity) {
 <!-- LIGHTBOX OVERLAY -->
 <div id="lightbox" onclick="closeLightbox()">
   <button class="close-btn" onclick="event.stopPropagation(); closeLightbox()" aria-label="Close">×</button>
-  <img id="lightbox-img" src="" alt="Expanded view" onclick="event.stopPropagation()"/>
+  <img loading="lazy" decoding="async" id="lightbox-img" src="" alt="Expanded view" onclick="event.stopPropagation()"/>
 </div>
 <script>
 function openLightbox(src) {
@@ -1626,7 +1626,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLight
 <div class="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
 <aside class="mobile-drawer" id="mobile-drawer">
   <div class="mobile-drawer-header">
-    <img alt="INSEE UAV" src="/images/logo-insee.png"/>
+    <img loading="lazy" decoding="async" alt="INSEE UAV" src="/images/logo-insee.png"/>
     <button class="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Close menu">
       <span class="material-symbols-outlined">close</span>
     </button>

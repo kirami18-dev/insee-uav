@@ -977,11 +977,11 @@ Request Demo
           <div class="separator"></div>
         </div>
         <div class="gallery-grid">
-          <img src="/images/products/gvi-h800-insee-350-1.jpg" alt="On INSEE-350"/>
-          <img src="/images/payloads/gvi-h800/gvi-h800-2.JPG" alt="H800"/>
-          <img src="/images/payloads/gvi-h800/gvi-h800-3.JPG" alt="H800"/>
-          <img src="/images/products/gvi-h800-insee-350-3.jpg" alt="On INSEE-350"/>
-          <img src="/images/payloads/gvi-h800/gvi-h800-gcs-1.JPG" alt="GCS"/>
+          <img loading="lazy" decoding="async" src="/images/products/gvi-h800-insee-350-1.jpg" alt="On INSEE-350"/>
+          <img loading="lazy" decoding="async" src="/images/payloads/gvi-h800/gvi-h800-2.JPG" alt="H800"/>
+          <img loading="lazy" decoding="async" src="/images/payloads/gvi-h800/gvi-h800-3.JPG" alt="H800"/>
+          <img loading="lazy" decoding="async" src="/images/products/gvi-h800-insee-350-3.jpg" alt="On INSEE-350"/>
+          <img loading="lazy" decoding="async" src="/images/payloads/gvi-h800/gvi-h800-gcs-1.JPG" alt="GCS"/>
         </div>
         <div style="margin-top: 20px; padding: 16px; background: var(--light); border: 1px dashed var(--border); border-radius: 0;">
           <p style="font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px;">Mission Results</p>
@@ -998,10 +998,10 @@ Request Demo
           <p style="font-size: 14px; color: var(--muted); margin-top: 10px;">Click any image to view full-screen detail.</p>
         </div>
         <div class="gallery-big">
-          <img src="/images/work/Insee350%2BH800/Insee350%2BH800-1.png" alt="Result 1" onclick="openLightbox(this.src)"/>
-          <img src="/images/work/Insee350%2BH800/Insee350%2BH800-2.png" alt="Result 2" onclick="openLightbox(this.src)"/>
-          <img src="/images/work/Insee350%2BH800/Insee350%2BH800-3.png" alt="Result 3" onclick="openLightbox(this.src)"/>
-          <img src="/images/work/Insee350%2BH800/Insee350%2BH800-4.png" alt="Result 4" onclick="openLightbox(this.src)"/>
+          <img loading="lazy" decoding="async" src="/images/work/Insee350%2BH800/Insee350%2BH800-1.jpg" alt="Result 1" onclick="openLightbox(this.src)"/>
+          <img loading="lazy" decoding="async" src="/images/work/Insee350%2BH800/Insee350%2BH800-2.jpg" alt="Result 2" onclick="openLightbox(this.src)"/>
+          <img loading="lazy" decoding="async" src="/images/work/Insee350%2BH800/Insee350%2BH800-3.jpg" alt="Result 3" onclick="openLightbox(this.src)"/>
+          <img loading="lazy" decoding="async" src="/images/work/Insee350%2BH800/Insee350%2BH800-4.jpg" alt="Result 4" onclick="openLightbox(this.src)"/>
         </div>
       </div>
 
@@ -1012,7 +1012,7 @@ Request Demo
           <div style="position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(242,169,0,0.08) 0%, transparent 70%); pointer-events: none;"></div>
           <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px; align-items: center; position: relative; z-index: 1;">
             <div style="display: flex; align-items: center; justify-content: center;">
-              <img src="/images/products/insee-350.png" alt="INSEE-350" style="max-width: 100%; max-height: 180px; object-fit: contain; filter: drop-shadow(0 10px 25px rgba(46,125,50,0.15));"/>
+              <img loading="lazy" decoding="async" src="/images/products/insee-350.png" alt="INSEE-350" style="max-width: 100%; max-height: 180px; object-fit: contain; filter: drop-shadow(0 10px 25px rgba(46,125,50,0.15));"/>
             </div>
             <div>
               <p style="font-size: 11px; font-weight: 700; color: #F2A900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;">REQUIRED PLATFORM</p>
@@ -1055,7 +1055,7 @@ Request Demo
 <!-- FOOTER -->
 <footer style="background:#0A1628; padding: 48px 0; margin-top: 40px;">
 <div class="max-w-[1440px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
-<img alt="INSEE UAV Logo" class="h-8 opacity-60" src="/images/logo-insee.png"/>
+<img loading="lazy" decoding="async" alt="INSEE UAV Logo" class="h-8 opacity-60" src="/images/logo-insee.png"/>
 <div class="text-center space-y-1">
 <p class="text-[10px] text-white/40 uppercase tracking-widest">© 2026 INSEE UAV CO., LTD. ALL RIGHTS RESERVED. ENGINEERED IN THAILAND.</p>
 <p class="text-[10px] text-[#4FC3F7]/70 uppercase tracking-widest">Operated by Thai Sky Vision Co., Ltd.</p>
@@ -1128,7 +1128,7 @@ if (window.netlifyIdentity) { window.netlifyIdentity.on("init", user => { if (!u
 <!-- LIGHTBOX OVERLAY -->
 <div id="lightbox" onclick="closeLightbox()">
   <button class="close-btn" onclick="event.stopPropagation(); closeLightbox()" aria-label="Close">×</button>
-  <img id="lightbox-img" src="" alt="Expanded view" onclick="event.stopPropagation()"/>
+  <img loading="lazy" decoding="async" id="lightbox-img" src="" alt="Expanded view" onclick="event.stopPropagation()"/>
 </div>
 <script>
 function openLightbox(src) {
@@ -1149,7 +1149,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLight
 <div class="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
 <aside class="mobile-drawer" id="mobile-drawer">
   <div class="mobile-drawer-header">
-    <img alt="INSEE UAV" src="/images/logo-insee.png"/>
+    <img loading="lazy" decoding="async" alt="INSEE UAV" src="/images/logo-insee.png"/>
     <button class="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Close menu">
       <span class="material-symbols-outlined">close</span>
     </button>
