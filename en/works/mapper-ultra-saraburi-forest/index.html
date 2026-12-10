@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+/* remember language choice on toggle click */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||!a.getAttribute('href'))return;var t=a.classList.contains('lang-toggle-btn')||a.id==='lang-en'||a.id==='lang-th'||(a.closest&&a.closest('.mobile-drawer-lang'));if(!t)return;try{var u=new URL(a.href,location.origin);localStorage.setItem('insee_lang',u.pathname.indexOf('/en/')===0?'en':'th');}catch(err){}},true);
+</script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KB7L2TX4');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8"/>
+<link rel="icon" type="image/x-icon" href="/images/favicon/favicon.ico"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32.png"/>
+<link rel="apple-touch-icon" sizes="192x192" href="/images/favicon/favicon-192.png"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Forest Terrain Mapping in a Single Flight · INSEE-250 + YellowScan Mapper Ultra | INSEE UAV</title>
+<link rel="alternate" hreflang="th" href="https://www.inseeuav.com/works/mapper-ultra-saraburi-forest/"/>
+<link rel="alternate" hreflang="en" href="https://www.inseeuav.com/en/works/mapper-ultra-saraburi-forest/"/>
+<meta name="description" content="Thai Sky Vision maps 5.12 km² of mountain forest in Saraburi in one flight with the INSEE-250 VTOL and YellowScan Mapper Ultra — featured by YellowScan."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+:root { --blue:#0084C8;--sky:#4FC3F7;--navy:#0A1628;--cloud:#EBF5FF;--light:#F5FAFF;--text:#1E3A4F;--muted:#4A6B80;--border:#CCE5F5;--ys-amber:#F2A900;--white:#FFFFFF; }
+* { margin:0;padding:0;box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Inter','Kanit',system-ui,sans-serif; background:var(--light); color:var(--text); min-height:100vh; }
+.container { max-width:1200px; margin:0 auto; padding:40px 32px 80px; }
+.breadcrumb { display:flex; align-items:center; gap:8px; margin-bottom:24px; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+.breadcrumb a { color:var(--muted); text-decoration:none; }
+.breadcrumb .current { color:var(--navy); font-weight:600; }
+.hero { position:relative; aspect-ratio:21/9; border-radius:24px; overflow:hidden; margin-bottom:40px; box-shadow:0 12px 40px rgba(0,132,200,0.15); }
+.hero img { width:100%; height:100%; object-fit:cover; }
+.hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,22,40,0.1) 0%,rgba(10,22,40,0.88) 100%); }
+.hero-content { position:absolute; bottom:40px; left:40px; right:40px; z-index:2; color:white; }
+.badge-row { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+.badge { padding:6px 14px; border-radius:100px; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+.badge-cat { background:#F2A900; color:white; }
+.badge-platform { background:rgba(255,255,255,0.18); color:white; border:1px solid rgba(255,255,255,0.25); }
+.hero-kicker { font-size:13px; font-weight:700; color:#4FC3F7; letter-spacing:3px; text-transform:uppercase; margin-bottom:8px; }
+.hero-title { font-size:clamp(32px,4vw,52px); font-weight:800; letter-spacing:-1px; line-height:1.05; margin-bottom:12px; }
+.hero-desc { font-size:15px; color:rgba(255,255,255,0.85); max-width:720px; line-height:1.7; }
+.section-label { font-size:18px; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:2px; margin:40px 0 16px; display:flex; align-items:center; gap:12px; }
+.section-label::before { content:''; width:24px; height:2px; background:var(--blue); }
+.specs-card { background:var(--white); border-radius:24px; padding:40px; border:1px solid var(--border); box-shadow:0 4px 24px rgba(0,132,200,0.06); }
+.specs-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px 24px; }
+@media (max-width:768px) { .specs-grid { grid-template-columns:1fr; } }
+.spec { display:flex; align-items:center; gap:12px; }
+.spec-icon { width:40px; height:40px; border-radius:10px; background:var(--cloud); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--blue); }
+.spec-label { font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+.spec-value { font-size:15px; font-weight:700; color:var(--navy); }
+.gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media (max-width:768px) { .gallery { grid-template-columns:repeat(2,1fr); } }
+.cta-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:40px; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:14px 24px; border-radius:8px; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:1px; text-decoration:none; transition:transform 0.2s; }
+.btn:hover { transform:translateY(-2px); }
+.btn-primary { background:var(--blue); color:white; }
+.btn-outline { background:white; color:var(--blue); border:1px solid var(--blue); }
+nav.top { background:white; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; }
+nav.top .inner { max-width:1440px; margin:0 auto; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; }
+nav.top img { height:32px; }
+#lightbox { display:none; position:fixed; inset:0; background:rgba(10,22,40,0.94); z-index:9999; align-items:center; justify-content:center; padding:40px; cursor:zoom-out; }
+#lightbox.open { display:flex; }
+#lightbox img { max-width:95vw; max-height:90vh; object-fit:contain; border-radius:8px; }
+    /* MEGA-MENU NAV */
+    .clip-path-angled { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+    .mega-menu { position: relative; }
+    .mega-menu-content { display: none; position: fixed; top: 56px; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid #CCE5F5; z-index: 100; padding: 24px; gap: 32px; min-width: 780px; max-width: calc(100vw - 32px); box-shadow: 0 20px 60px rgba(10,22,40,0.12); border-radius: 12px; }
+    .mega-menu-content::before { content: ""; position: absolute; top: -16px; left: 0; right: 0; height: 16px; background: transparent; }
+    .mega-menu:hover .mega-menu-content { display: flex; }
+    .mega-col { min-width: 160px; }
+    .mega-col-title { font-size: 9px; font-weight: 700; color: #F2A900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(242,169,0,0.2); }
+    .mega-col-title.blue { color: #0084C8; border-color: rgba(0,132,200,0.2); }
+    .mega-link { display: block; padding: 6px 0; font-size: 12px; font-weight: 600; color: #1E3A4F; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; transition: color 0.2s; white-space: nowrap; }
+    .mega-link:hover { color: #0084C8; }
+    .mega-link.current { color: #0084C8; }
+    .mega-link.ys { color: #F2A900; }
+    .mega-divider { width: 1px; background: #CCE5F5; align-self: stretch; }
+    .mega-sub-title { font-size: 8px; font-weight: 700; color: #0084C8; text-transform: uppercase; letter-spacing: 2px; margin-top: 14px; margin-bottom: 6px; }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-content { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #CCE5F5; min-width: 200px; z-index: 100; padding: 8px 0; border-radius: 8px; box-shadow: 0 10px 30px rgba(10,22,40,0.1); }
+    .nav-dropdown:hover .nav-dropdown-content { display: block; }
+    .dropdown-item { color: #1E3A4F; padding: 8px 20px; text-decoration: none; display: block; font-size: 13px; transition: all 0.2s; }
+    .dropdown-item:hover { color: #0084C8; background: #F5FAFF; }
+    .dropdown-item.current { color: #0084C8; font-weight: 700; }
+    .lang-toggle-btn { color: rgba(10,22,40,0.5); cursor: pointer; border: none; background: none; }
+    .lang-toggle-btn.active { background: #0084C8; color: white; }
+
+
+    /* === GLOBAL MOBILE RESPONSIVE === */
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden !important; }
+      /* Hero titles in payload/work pages */
+      .hero-title { font-size: 32px !important; line-height: 1.1 !important; }
+      .hero-product { font-size: 32px !important; line-height: 1.1 !important; }
+      .hero-pretitle { font-size: 11px !important; letter-spacing: 2px !important; }
+      .hero-tagline { font-size: 16px !important; }
+      .hero-desc { font-size: 13px !important; line-height: 1.6 !important; }
+      .hero-content { padding: 24px !important; }
+      .hero-badges { gap: 6px !important; }
+      .badge { padding: 4px 10px !important; font-size: 10px !important; }
+      /* Card grids — 1 col on mobile */
+      .card-features, .features-grid, .specs-grid, .work-image-grid, .quick-stats { grid-template-columns: 1fr !important; }
+      .card-hero, .card-specs, .card-laser, .card-mission, .card-package, .card-cta { padding: 24px !important; border-radius: 16px !important; }
+      .specs-header h2 { font-size: 22px !important; }
+      .card-label { font-size: 14px !important; }
+      /* Tables — horizontal scroll */
+      .mission-table, .flight-table { font-size: 11px !important; }
+      table { font-size: 12px !important; }
+      div[style*="overflow-x"] { -webkit-overflow-scrolling: touch; }
+      /* Buttons — wrap properly */
+      .btn, .btn-primary, .btn-outline { padding: 12px 18px !important; font-size: 12px !important; }
+      .cta-buttons { flex-direction: column !important; gap: 12px !important; }
+      .cta-buttons .btn { width: 100% !important; text-align: center !important; justify-content: center !important; }
+      /* Page content */
+      .page-content { padding: 24px 16px !important; }
+      /* Hide elements that don't fit */
+      .hero-tech, .hero-footer { font-size: 11px !important; }
+      /* Spec grids */
+      .spec-value { font-size: 20px !important; }
+      .spec-label { font-size: 10px !important; }
+      .phys-val { font-size: 20px !important; }
+      /* INSEE-350 / INSEE-250 hero titles */
+      h1.hero-title, .platform-hero h1 { font-size: 36px !important; }
+      /* Generic 2-col grids → 1 col */
+      div[style*="grid-template-columns: 1fr 1fr"], 
+      div[style*="grid-template-columns: 1fr 1.2fr"],
+      div[style*="grid-template-columns: 1fr 1.5fr"],
+      div[style*="grid-template-columns: 2fr 1fr"],
+      div[style*="grid-template-columns: 1.2fr 1fr"] { 
+        grid-template-columns: 1fr !important; 
+      }
+      /* Configurator 3-col → stack */
+      div[style*="grid-template-columns: repeat(3, 1fr)"] { 
+        grid-template-columns: repeat(2, 1fr) !important; 
+      }
+      /* Section labels */
+      .section-label { margin-top: 32px !important; margin-bottom: 12px !important; }
+      /* Reduce padding inside cards */
+      div[style*="padding: 48px"] { padding: 24px !important; }
+      div[style*="padding: 56px"] { padding: 24px !important; }
+      div[style*="padding: 40px"] { padding: 20px !important; }
+      /* Hero strip/banner */
+      .hero-banner { height: 280px !important; }
+      .hero-banner .hero-title { font-size: 24px !important; }
+      .hero-meta { gap: 12px !important; font-size: 11px !important; }
+      /* Mega-menu hide on mobile (use hamburger later) */
+      .mega-menu-content, .nav-dropdown-content { display: none !important; }
+      /* Carousel arrows smaller */
+      .sc-arrow { width: 36px !important; height: 36px !important; }
+      .sc-arrow .material-symbols-outlined { font-size: 20px !important; }
+      .sc-thumb { flex: 0 0 60px !important; height: 45px !important; }
+      /* Filter button on works */
+      .filter-btn { padding: 7px 14px !important; font-size: 11px !important; }
+      /* Image grids */
+      .ref-gallery { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+      /* CTA card */
+      .card-cta h2 { font-size: 22px !important; }
+      .cta-content { padding: 0 !important; }
+      .cta-logos { flex-wrap: wrap !important; gap: 12px !important; }
+      .cta-logo-text { font-size: 16px !important; }
+    }
+
+
+    /* === MOBILE HAMBURGER MENU === */
+    .mobile-menu-btn { display: none; }
+    .mobile-drawer { display: none; }
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: transparent;
+        border: 1px solid rgba(0,132,200,0.3);
+        border-radius: 8px;
+        cursor: pointer;
+        color: #0084C8;
+        z-index: 1000;
+      }
+      .mobile-menu-btn .material-symbols-outlined { font-size: 24px; }
+      .mobile-drawer {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        max-width: 320px;
+        height: 100vh;
+        background: #0A1628;
+        z-index: 9999;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        overflow-y: auto;
+        box-shadow: -8px 0 24px rgba(0,0,0,0.3);
+      }
+      .mobile-drawer.open { transform: translateX(0); }
+      .mobile-drawer-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 9998;
+      }
+      .mobile-drawer-overlay.open { display: block; }
+      .mobile-drawer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .mobile-drawer-header img { height: 28px; }
+      .mobile-drawer-close {
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 8px;
+        width: 36px;
+        height: 36px;
+        color: white;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mobile-drawer-close .material-symbols-outlined { font-size: 22px; }
+      .mobile-drawer-content { padding: 20px; }
+      .mobile-drawer-section { margin-bottom: 24px; }
+      .mobile-drawer-section-title {
+        font-size: 10px;
+        font-weight: 700;
+        color: #F2A900;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(242,169,0,0.2);
+      }
+      .mobile-drawer-link {
+        display: block;
+        padding: 10px 0;
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+      }
+      .mobile-drawer-link:active { color: #4FC3F7; }
+      .mobile-drawer-link.amber { color: #F2A900; }
+      .mobile-drawer-lang {
+        display: flex;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .mobile-drawer-lang a {
+        flex: 1;
+        text-align: center;
+        padding: 10px;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 8px;
+        color: white;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .mobile-drawer-lang a.active { background: #0084C8; border-color: #0084C8; }
+      .mobile-drawer-cta {
+        display: block;
+        text-align: center;
+        background: #0084C8;
+        color: white;
+        padding: 14px;
+        border-radius: 8px;
+        margin-top: 16px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+    }
+
+
+    /* === MOBILE NAV OVERRIDE (improved) === */
+    @media (max-width: 768px) {
+      /* Hide Request Demo button in nav on mobile — use FAB instead */
+      header button[onclick="openDemoModal()"],
+      nav button[onclick="openDemoModal()"],
+      header .clip-path-angled,
+      .clip-path-angled[onclick*="openDemo"] { display: none !important; }
+      
+      /* Lang toggle — show CURRENT language + click switches to opposite (Pattern A) */
+      .lang-toggle-btn:not(.active) { display: none !important; }
+      .lang-toggle-btn.active {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: transparent !important;
+        color: #0084C8 !important;
+        border: 1px solid #0084C8 !important;
+        border-radius: 100px !important;
+        padding: 6px 14px !important;
+        min-width: 40px !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+      }
+      .lang-toggle-btn.active::before {
+        content: "\1F310";
+        margin-right: 4px;
+        font-size: 14px;
+      }
+      /* Dark-theme home nav lang toggle */
+      header.bg-\[\#0A1628\]\/80 .lang-toggle-btn.active {
+        color: #4FC3F7 !important;
+        border-color: #4FC3F7 !important;
+      }
+      /* Push lang toggle to RIGHT — next to hamburger */
+      header > div > .flex.items-center.gap-4,
+      nav > div > div[style*="display: flex"][style*="align-items: center"][style*="gap: 16px"] {
+        margin-left: auto !important;
+      }
+      /* Container around lang toggle — remove border */
+      header .flex.rounded-full,
+      header div[style*="border: 1px solid var(--blue)"],
+      div[style*="border: 1px solid var(--blue); border-radius: 100px"] {
+        border: none !important;
+        padding: 0 !important;
+      }
+      
+      /* Hamburger button — move to RIGHT (after lang) by ordering flex */
+      .mobile-menu-btn { order: 99 !important; margin-left: 4px !important; }
+      
+      /* Reduce nav padding */
+      header .flex.gap-4 { gap: 6px !important; }
+    }
+    
+    /* === FAB: Floating Action Button (Request Demo, bottom-right) === */
+    @media (max-width: 768px) {
+      .demo-fab {
+        position: fixed !important;
+        bottom: 20px !important;
+        right: 20px !important;
+        z-index: 999 !important;
+        background: #0084C8 !important;
+        color: white !important;
+        padding: 14px 22px !important;
+        border-radius: 100px !important;
+        box-shadow: 0 8px 24px rgba(0,132,200,0.4) !important;
+        font-weight: 700 !important;
+        font-size: 12px !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+        text-decoration: none !important;
+        border: none !important;
+        cursor: pointer !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        animation: fabPulse 2s ease-in-out infinite;
+      }
+      @keyframes fabPulse {
+        0%, 100% { box-shadow: 0 8px 24px rgba(0,132,200,0.4); }
+        50% { box-shadow: 0 8px 32px rgba(0,132,200,0.6); }
+      }
+    }
+    .demo-fab { display: none; }
+    @media (max-width: 768px) { .demo-fab { display: inline-flex !important; } }
+    
+    /* === MOBILE SECTIONS — additional fixes === */
+    @media (max-width: 768px) {
+      /* By the Numbers — fix 4-col scroll/wrap */
+      div[class*="grid-cols-4"], .stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
+      }
+      
+      /* Featured Work image-grid — change from 2-col to 1-col stack */
+      .work-image-grid {
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+      }
+      .work-image-grid img:first-child { height: 200px !important; }
+      .work-image-grid img { height: 100px !important; object-fit: cover; }
+      
+      /* INSEE-250 Configurator — stack vertical */
+      .configurator-grid, 
+      div[style*="grid-template-columns: 1.4fr 1fr"],
+      div[style*="grid-template-columns: 1.5fr 1fr"],
+      div[style*="grid-template-columns: 2fr 1fr"] {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+      }
+      .configurator-viewer { 
+        min-height: 320px !important; 
+        max-height: 400px !important; 
+      }
+      .configurator-viewer canvas { 
+        max-height: 380px !important; 
+      }
+      
+      /* Brochure / PDF embed — full width responsive */
+      iframe, embed, object {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .brochure-container, .pdf-embed {
+        height: 480px !important;
+        overflow: auto !important;
+      }
+      
+      /* Event hero banner — text don't cover image */
+      .hero-banner {
+        height: auto !important;
+        min-height: 300px !important;
+      }
+      .hero-banner img { height: 200px !important; }
+      .hero-banner::after { background: linear-gradient(180deg, rgba(10,22,40,0.2), rgba(10,22,40,0.95)) !important; }
+      .hero-banner .hero-content {
+        position: relative !important;
+        background: rgba(10,22,40,0.95) !important;
+        padding: 20px !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        margin-top: -1px !important;
+      }
+      .hero-banner .hero-title { 
+        font-size: 22px !important;
+        line-height: 1.2 !important;
+        color: white !important;
+      }
+      .hero-banner p { color: rgba(255,255,255,0.9) !important; }
+      
+      /* Spec table borders */
+      .specs-grid > div, .feature-card, .laser-section {
+        border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+        padding-bottom: 16px !important;
+        margin-bottom: 16px !important;
+      }
+      
+      /* Hero stats overlay home — don't overlap canvas */
+      .absolute.top-4 { top: 8px !important; right: 8px !important; }
+    }
+
+
+    /* === iPad/Tablet (769px-1024px) === */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      /* Hero h1 — prevent overlap with 3D canvas */
+      .text-6xl.md\:text-8xl, h1.text-6xl, h1[class*="md:text-8xl"] {
+        font-size: 56px !important;
+        line-height: 1.05 !important;
+        position: relative !important;
+        z-index: 5 !important;
+      }
+      /* 3D canvas — clip behind title */
+      #uav-canvas { 
+        max-width: 100% !important; 
+      }
+      .grid.md\:grid-cols-2 { gap: 16px !important; }
+      
+      /* Brochure PDF — full width */
+      iframe[src*=".pdf"], embed[src*=".pdf"], object[data*=".pdf"] {
+        width: 100% !important;
+        min-height: 600px !important;
+      }
+      .brochure-container { padding: 16px !important; }
+      
+      /* Spec table compact */
+      .specs-grid { gap: 12px !important; }
+    }
+
+
+    /* === FIX: INSEE in Action gallery — Featured image height stack === */
+    @media (max-width: 768px) {
+      .insee-action-grid {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto !important;
+        grid-auto-rows: 180px !important;
+        height: auto !important;
+        gap: 12px !important;
+      }
+      .insee-action-grid > a:first-child {
+        grid-row: auto !important;
+        height: 260px !important;
+      }
+      .insee-action-grid > div {
+        height: 180px !important;
+      }
+      .insee-action-grid > a:first-child img,
+      .insee-action-grid > div img {
+        height: 100% !important;
+        width: 100% !important;
+        object-fit: cover !important;
+      }
+    }
+    
+    /* === FIX: By the Numbers — force 2x2 on mobile + tablet + center align === */
+    @media (max-width: 1024px) {
+      div.grid.grid-cols-2.md\:grid-cols-4,
+      div.grid.grid-cols-4,
+      div[class*="grid-cols-2"][class*="md:grid-cols-4"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+        text-align: center !important;
+      }
+      div.grid.grid-cols-2.md\:grid-cols-4 > div,
+      div[class*="grid-cols-2"][class*="md:grid-cols-4"] > div {
+        text-align: center !important;
+        padding: 8px !important;
+      }
+      /* Center numbers text inside */
+      div.grid.grid-cols-2.md\:grid-cols-4 p,
+      div[class*="grid-cols-2"][class*="md:grid-cols-4"] p {
+        text-align: center !important;
+      }
+    }
+    @media (max-width: 768px) {
+      div.grid.grid-cols-2.md\:grid-cols-4 .text-5xl,
+      div[class*="grid-cols-2"][class*="md:grid-cols-4"] .text-5xl {
+        font-size: 40px !important;
+        line-height: 1.1 !important;
+      }
+    }
+
+
+    /* === FIX: Featured Work — portrait Featured (full row) + landscape Results (2 cols) === */
+    @media (max-width: 768px) {
+      .work-image-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto !important;
+        gap: 8px !important;
+        aspect-ratio: unset !important;
+        height: auto !important;
+      }
+      /* Featured Image — full row + portrait 3:4 */
+      .work-image-grid img:first-child { 
+        grid-column: 1 / -1 !important;
+        grid-row: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 3 / 4 !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+        border-radius: 12px !important;
+      }
+      /* Results — 2 cols landscape 4:3 */
+      .work-image-grid img:not(:first-child) { 
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 4 / 3 !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+        border-radius: 8px !important;
+      }
+    }
+    /* Desktop featured image — safer center position */
+    @media (min-width: 769px) {
+      .work-image-grid img:first-child { 
+        object-position: center center !important;
+      }
+    }
+
+
+    /* === FIX: By the Numbers — inline style repeat(4, 1fr) → 2x2 on mobile === */
+    @media (max-width: 1024px) {
+      div[style*="grid-template-columns: repeat(4, 1fr)"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 24px 0 !important;
+      }
+      div[style*="grid-template-columns: repeat(4, 1fr)"] > div {
+        padding: 16px 8px !important;
+        border-right: none !important;
+      }
+      /* Odd items add right border for divider */
+      div[style*="grid-template-columns: repeat(4, 1fr)"] > div:nth-child(odd) {
+        border-right: 1px solid rgba(255,255,255,0.08) !important;
+      }
+      /* Top row items add bottom border */
+      div[style*="grid-template-columns: repeat(4, 1fr)"] > div:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+        padding-bottom: 24px !important;
+      }
+      div[style*="grid-template-columns: repeat(4, 1fr)"] > div:nth-child(n+3) {
+        padding-top: 24px !important;
+      }
+    }
+    @media (max-width: 768px) {
+      div[style*="grid-template-columns: repeat(4, 1fr)"] p[style*="font-size: 64px"] {
+        font-size: 48px !important;
+        line-height: 1 !important;
+      }
+    }
+
+
+    /* === FIX: Quick stats (INSEE-250/350) → 2x2 grid instead of stacked === */
+    @media (max-width: 768px) {
+      .quick-stats {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0 !important;
+      }
+      .quick-stats > div {
+        padding: 24px 12px !important;
+        text-align: center !important;
+        border-right: 1px solid var(--border) !important;
+      }
+      /* Right border only for odd (left col) */
+      .quick-stats > div:nth-child(even) {
+        border-right: none !important;
+      }
+      /* Bottom border for top row */
+      .quick-stats > div:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border) !important;
+      }
+      /* Numbers responsive */
+      .quick-stats .qs-value,
+      .quick-stats .qs-number,
+      .quick-stats [class*="text-4xl"],
+      .quick-stats [class*="text-5xl"] {
+        font-size: 32px !important;
+        line-height: 1.1 !important;
+      }
+      .quick-stats .qs-label,
+      .quick-stats [class*="text-xs"] {
+        font-size: 10px !important;
+      }
+    }
+
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KB7L2TX4"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- ==================== NAVBAR ==================== -->
+<header class="fixed top-0 w-full z-50 bg-white/85 backdrop-blur-xl border-b border-[#CCE5F5]">
+<div class="flex justify-between items-center max-w-[1440px] mx-auto px-8 py-4">
+<a class="flex items-center" href="/en/">
+<img alt="INSEE UAV Logo" class="h-10 w-auto object-contain" src="/images/logo-insee.png"/>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#1E3A4F] hover:text-[#0084C8] transition-colors uppercase text-xs font-bold tracking-widest" href="/en/">Home</a>
+<div class="mega-menu">
+<button class="text-[#1E3A4F] hover:text-[#0084C8] transition-colors uppercase text-xs font-bold tracking-widest flex items-center gap-1">
+  Products <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+<div class="mega-menu-content">
+  <div class="mega-col">
+    <div class="mega-col-title blue">INSEE Platforms</div>
+    <a class="mega-link" href="/en/products/insee-250/">INSEE-250</a>
+    <a class="mega-link" href="/en/products/insee-350/">INSEE-350</a>
+    <a class="mega-link" href="/en/products/gcs/">INSEE-GCS-01</a>
+  </div>
+  <div class="mega-divider"></div>
+  <div class="mega-col">
+    <div class="mega-col-title">YellowScan LiDAR</div>
+    <a class="mega-link ys" href="/en/products/yellowscan/venturer/">Venturer</a>
+    <a class="mega-link" href="/en/products/yellowscan/mapper-plus/">Mapper+</a>
+    <a class="mega-link" href="/en/products/yellowscan/mapper-ultra/">Mapper Ultra</a>
+    <a class="mega-link" href="/en/products/yellowscan/voyager/">Voyager</a>
+    <a class="mega-link" href="/en/products/yellowscan/navigator/">Navigator</a>
+    <a class="mega-link" href="/en/products/yellowscan/surveyor-ultra-iii-oem/">Surveyor Ultra III OEM</a>
+    <a class="mega-link" href="/en/products/yellowscan/explorer/">Explorer</a>
+    <a class="mega-link" href="/en/products/yellowscan/fly-and-drive/">Fly&amp;Drive</a>
+  </div>
+  <div class="mega-col">
+    <div class="mega-col-title">YellowScan Accessories</div>
+    <a class="mega-link" href="/en/products/yellowscan/camera-modules/">Camera Modules</a>
+    <div class="mega-sub-title">Software</div>
+    <a class="mega-link" href="/en/products/yellowscan/software/cloudstation/">CloudStation</a>
+    <a class="mega-link" href="/en/products/yellowscan/software/cloudstation-viewer/">CS Viewer</a>
+    <a class="mega-link" href="/en/products/yellowscan/software/livestation/">LiveStation</a>
+  </div>
+  <div class="mega-divider"></div>
+  <div class="mega-col">
+    <div class="mega-col-title blue">Other Payloads</div>
+    <div class="mega-sub-title">Riebo</div>
+    <a class="mega-link" href="/en/products/riebo/d2m/">D2M Oblique</a>
+    <a class="mega-link" href="/en/products/riebo/r6p/">R6P Mapping</a>
+    <div class="mega-sub-title">GVI</div>
+    <a class="mega-link" href="/en/products/gvi/h600/">LiAir H600</a>
+    <a class="mega-link" href="/en/products/gvi/h800/">LiAir H800</a>
+    <div class="mega-sub-title">CHCNav</div>
+    <a class="mega-link" href="/en/products/chcnav/aa10/">AlphaAir 10</a>
+    <div class="mega-sub-title">Sony</div>
+    <a class="mega-link" href="/en/products/sony/ilx-lr1/">ILX-LR1</a>
+    <div class="mega-sub-title">MicaSense</div>
+    <a class="mega-link" href="/en/products/micasense/rededge-p/">RedEdge-P</a>
+  </div>
+</div>
+</div>
+<div class="nav-dropdown">
+<button class="text-[#1E3A4F] hover:text-[#0084C8] transition-colors uppercase text-xs font-bold tracking-widest flex items-center gap-1">
+  Solutions <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+<div class="nav-dropdown-content">
+<a class="dropdown-item" href="/en/#solutions">Applications</a>
+<a class="dropdown-item current" href="/en/works/">References / Our Work</a>
+</div>
+</div>
+<a href="/en/news-events/" class="text-[#1E3A4F] hover:text-[#0084C8] transition-colors uppercase text-xs font-bold tracking-widest flex items-center gap-1 no-underline">News &amp; Events</a>
+<div class="nav-dropdown">
+<button class="text-[#1E3A4F] hover:text-[#0084C8] transition-colors uppercase text-xs font-bold tracking-widest flex items-center gap-1">
+  About <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+<div class="nav-dropdown-content">
+<a class="dropdown-item" href="/en/#milestones">Our Story</a>
+</div>
+</div>
+<a class="text-[#1E3A4F] hover:text-[#0084C8] transition-colors uppercase text-xs font-bold tracking-widest" href="/en/#contact">Contact</a>
+</nav>
+<button class="mobile-menu-btn" onclick="openMobileDrawer()" aria-label="Open menu"><span class="material-symbols-outlined">menu</span></button><div class="flex items-center gap-4">
+<div class="flex rounded-full overflow-hidden p-1 border border-[#0084C8]">
+<a class="lang-toggle-btn px-3 py-1 text-[10px] font-bold rounded-full uppercase active" href="/en/works/mapper-ultra-saraburi-forest/" id="lang-en">EN</a>
+<a class="lang-toggle-btn px-3 py-1 text-[10px] font-bold rounded-full uppercase" href="/works/mapper-ultra-saraburi-forest/" id="lang-th">TH</a>
+</div>
+<button onclick="alert('Demo modal — coming soon')" class="bg-[#0084C8] text-white px-6 py-2 font-bold uppercase text-sm clip-path-angled hover:brightness-110 transition-all">
+Request Demo
+</button>
+</div>
+</div>
+</header>
+
+<main class="container" style="padding-top: 100px;">
+<div class="breadcrumb"><a href="/en/">Home</a> <span>&rsaquo;</span> <a href="/en/works/">Works</a> <span>&rsaquo;</span> <span class="current">Forest Terrain Mapping in a Single Flight</span></div>
+<div class="hero">
+<img src="/images/work/insee250-mapper-ultra-saraburi/saraburi-hero.jpg" alt="INSEE-250 with YellowScan Mapper Ultra — Saraburi"/>
+<div class="hero-content">
+<div class="badge-row"><span class="badge badge-cat">LiDAR</span><span class="badge badge-platform">INSEE-250</span><span class="badge" style="background:#F2A900;color:#0A1628;">Featured by YellowScan</span></div>
+<p class="hero-kicker">YellowScan Mapper Ultra · Featured by YellowScan</p>
+<h1 class="hero-title">Forest Terrain Mapping in a Single Flight</h1>
+<p class="hero-desc">5.12 km² of mountain forest in Saraburi mapped in one flight — the INSEE-250 and Mapper Ultra see through dense canopy to the true ground surface.</p>
+</div>
+</div>
+<div class="specs-card" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-color:rgba(242,169,0,0.45);background:linear-gradient(135deg,#FFFBEF 0%,#ffffff 100%);">
+<span class="material-symbols-outlined" style="font-size:40px;color:#F2A900;">workspace_premium</span>
+<div style="flex:1;min-width:240px;"><p style="font-size:18px;font-weight:800;color:var(--navy);margin:0 0 4px;">Featured by YellowScan</p><p style="font-size:14px;color:var(--muted);margin:0;">YellowScan, the French LiDAR manufacturer, published this mission as a customer success story on its global knowledge site.</p></div>
+<a href="https://www.yellowscan.com/knowledge/saraburi-thailand-how-thai-sky-vision-maps-the-ground-beneath-dense-forest-in-a-single-flight/" target="_blank" rel="noopener" class="btn btn-primary">Read the YellowScan article <span class="material-symbols-outlined" style="font-size:18px;">open_in_new</span></a>
+</div>
+<div class="section-label">Project Specifications</div>
+<div class="specs-card">
+<div class="specs-grid">
+      <div class="spec"><div class="spec-icon"><span class="material-symbols-outlined">crop_free</span></div><div><p class="spec-label">AREA SURVEYED</p><p class="spec-value">5.12 km²</p></div></div>
+      <div class="spec"><div class="spec-icon"><span class="material-symbols-outlined">flight_takeoff</span></div><div><p class="spec-label">FLIGHTS</p><p class="spec-value">1 flight</p></div></div>
+      <div class="spec"><div class="spec-icon"><span class="material-symbols-outlined">grain</span></div><div><p class="spec-label">POINT DENSITY</p><p class="spec-value">21 pts/m²</p></div></div>
+      <div class="spec"><div class="spec-icon"><span class="material-symbols-outlined">speed</span></div><div><p class="spec-label">FLIGHT SPEED</p><p class="spec-value">23 m/s</p></div></div>
+      <div class="spec"><div class="spec-icon"><span class="material-symbols-outlined">filter_drama</span></div><div><p class="spec-label">ALTITUDE</p><p class="spec-value">150–300 m above ground (300 m above take-off)</p></div></div>
+      <div class="spec"><div class="spec-icon"><span class="material-symbols-outlined">flight</span></div><div><p class="spec-label">DRONE</p><p class="spec-value">INSEE-250 VTOL</p></div></div>
+      <div class="spec"><div class="spec-icon"><span class="material-symbols-outlined">radar</span></div><div><p class="spec-label">LIDAR</p><p class="spec-value">YellowScan Mapper Ultra</p></div></div>
+      <div class="spec"><div class="spec-icon"><span class="material-symbols-outlined">location_on</span></div><div><p class="spec-label">LOCATION</p><p class="spec-value">Saraburi, Thailand</p></div></div>
+</div>
+</div>
+<style>
+.csr-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+@media (max-width:900px) { .csr-grid { grid-template-columns:1fr; } }
+.csr-card { background:#fff; border:1px solid var(--border); border-radius:20px; padding:28px 26px; position:relative; }
+.csr-card:nth-child(3) { border-color:rgba(0,132,200,0.35); box-shadow:0 8px 28px rgba(0,132,200,0.10); }
+.csr-top { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.csr-ic { width:42px; height:42px; border-radius:12px; background:var(--cloud); color:var(--blue); display:flex; align-items:center; justify-content:center; }
+.csr-ic .material-symbols-outlined { font-size:22px; }
+.csr-n { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+.csr-card h3 { font-size:18px; font-weight:700; color:var(--navy); line-height:1.4; margin:0 0 14px; }
+.csr-card ul { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+.csr-card li { position:relative; padding-left:18px; font-size:14px; font-weight:400; line-height:1.65; color:#4A6B80; }
+.csr-card li::before { content:''; position:absolute; left:0; top:9px; width:7px; height:7px; border-radius:50%; background:var(--blue); opacity:.6; }
+.csr-use { margin-top:20px; background:#fff; border:1px solid var(--border); border-radius:20px; padding:20px 26px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.csr-use-l { font-size:13px; font-weight:700; color:var(--navy); margin-right:4px; }
+.csr-chip { font-size:13px; font-weight:500; color:var(--blue); background:var(--cloud); padding:7px 14px; border-radius:100px; }
+</style>
+<div class="section-label">From Challenge to Result</div>
+<div class="csr-grid">
+  <div class="csr-card">
+    <div class="csr-top"><span class="csr-ic"><span class="material-symbols-outlined">terrain</span></span><span class="csr-n">01 · The challenge</span></div>
+    <h3>Ground hidden under dense forest</h3>
+    <ul><li>Layers of leaves and branches hide the true ground</li><li>Photogrammetry and conventional GNSS survey can't see under the canopy</li><li>Large, steep, remote terrain — multirotors need many battery swaps</li></ul>
+  </div>
+  <div class="csr-card">
+    <div class="csr-top"><span class="csr-ic"><span class="material-symbols-outlined">flight_takeoff</span></span><span class="csr-n">02 · The solution</span></div>
+    <h3>INSEE-250 + Mapper Ultra</h3>
+    <ul><li>Vertical take-off and landing from a small clearing — no runway</li><li>Fixed-wing cruise covers the whole site in one mission</li><li>Up to 7 returns per pulse and 640 m range reach the ground through the canopy</li></ul>
+  </div>
+  <div class="csr-card">
+    <div class="csr-top"><span class="csr-ic"><span class="material-symbols-outlined">check_circle</span></span><span class="csr-n">03 · The result</span></div>
+    <h3>True ground surface in a single day</h3>
+    <ul><li>Classified ground point cloud</li><li>Digital terrain model (DTM)</li><li>Forest cross-sections</li></ul>
+  </div>
+</div>
+<div class="csr-use"><span class="csr-use-l">What the customer uses it for</span><span class="csr-chip">Planning access routes</span><span class="csr-chip">Slope & water-flow analysis</span><span class="csr-chip">Drainage design</span><span class="csr-chip">Canopy height model for forestry</span></div>
+<!-- RESULTS SECTION -->
+<style>
+.res-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+@media (max-width:900px) { .res-grid { grid-template-columns:1fr; } }
+.res-item { margin:0; background:#fff; border:1px solid var(--border); border-radius:20px; overflow:hidden; cursor:zoom-in; transition:box-shadow .25s, transform .25s; }
+.res-item:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,132,200,0.12); }
+.res-img { aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:14px; box-sizing:border-box; }
+.res-img img { width:100%; height:100%; object-fit:contain; display:block; }
+.res-item figcaption { display:flex; gap:12px; align-items:baseline; padding:16px 20px; font-size:14px; line-height:1.6; color:#4A6B80; }
+.res-n { font-size:11px; font-weight:700; letter-spacing:1px; color:var(--blue); }
+.res-note { font-size:12px; color:var(--muted); margin:10px 0 0; }
+</style>
+<div class="section-label">Results</div>
+<div class="res-grid">
+  <figure class="res-item" onclick="openLightbox('/images/work/insee250-mapper-ultra-saraburi/result-1-ground.jpg')">
+    <div class="res-img" style="background:#18171c;"><img src="/images/work/insee250-mapper-ultra-saraburi/result-1-ground.jpg" alt="Point cloud showing the topographic ground only — vegetation removed" loading="lazy" decoding="async"/></div>
+    <figcaption><span class="res-n">01</span>Point cloud showing the topographic ground only — vegetation removed</figcaption>
+  </figure>
+  <figure class="res-item" onclick="openLightbox('/images/work/insee250-mapper-ultra-saraburi/result-2-cross-section.jpg')">
+    <div class="res-img" style="background:#18171c;"><img src="/images/work/insee250-mapper-ultra-saraburi/result-2-cross-section.jpg" alt="Cross-section of the forested area — ground points captured under the canopy" loading="lazy" decoding="async"/></div>
+    <figcaption><span class="res-n">02</span>Cross-section of the forested area — ground points captured under the canopy</figcaption>
+  </figure>
+  <figure class="res-item" onclick="openLightbox('/images/work/insee250-mapper-ultra-saraburi/result-3-dtm.jpg')">
+    <div class="res-img" style="background:#efefef;"><img src="/images/work/insee250-mapper-ultra-saraburi/result-3-dtm.jpg" alt="Digital terrain model (DTM)" loading="lazy" decoding="async"/></div>
+    <figcaption><span class="res-n">03</span>Digital terrain model (DTM)</figcaption>
+  </figure>
+  <figure class="res-item" onclick="openLightbox('/images/work/insee250-mapper-ultra-saraburi/result-4-trajectory.jpg')">
+    <div class="res-img" style="background:#18171c;"><img src="/images/work/insee250-mapper-ultra-saraburi/result-4-trajectory.jpg" alt="Flight trajectory — the whole site covered in a single flight" loading="lazy" decoding="async"/></div>
+    <figcaption><span class="res-n">04</span>Flight trajectory — the whole site covered in a single flight</figcaption>
+  </figure>
+</div>
+<p class="res-note">Click an image to enlarge</p>
+
+<div class="section-label">Customer Voice</div>
+<div class="specs-card" style="background:linear-gradient(135deg,#071630 0%,#0E3A7A 100%);border:none;">
+<span aria-hidden="true" style="display:block;font-family:Georgia,'Times New Roman',serif;font-size:80px;line-height:1;height:44px;color:#F2A900;">&ldquo;</span>
+<p style="font-size:17px;line-height:1.8;color:#fff;margin:8px 0 16px;font-style:italic;">Innovation is not a claim — it is something we prove in the sky. Integrating the INSEE-250 VTOL with YellowScan LiDAR is exactly what “Innovate Beyond Limits” means to us: reaching the terrain others cannot, and delivering the accuracy our customers can build on.</p>
+<p style="font-size:15px;font-weight:700;color:#fff;margin:0;">Sakan Ariyachotima</p><p style="font-size:13px;color:rgba(255,255,255,0.7);margin:0;">CEO, Thai Sky Vision / INSEE UAV</p>
+</div>
+<div class="section-label">Mission Gallery</div>
+<div class="gallery">
+    <div onclick="openLightbox('/images/work/insee250-mapper-ultra-saraburi/saraburi-team.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img loading="lazy" decoding="async" src="/images/work/insee250-mapper-ultra-saraburi/saraburi-team.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
+    <div onclick="openLightbox('/images/work/insee250-mapper-ultra-saraburi/saraburi-payload.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img loading="lazy" decoding="async" src="/images/work/insee250-mapper-ultra-saraburi/saraburi-payload.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
+    <div onclick="openLightbox('/images/work/insee250-mapper-ultra-saraburi/saraburi-flight.jpg')" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; border: 1px solid var(--border);"><img loading="lazy" decoding="async" src="/images/work/insee250-mapper-ultra-saraburi/saraburi-flight.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt=""/></div>
+</div>
+<div class="cta-row">
+<a href="/en/products/yellowscan/mapper-ultra/" class="btn btn-primary">See the Mapper Ultra <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span></a>
+<a href="/en/products/insee-250/" class="btn btn-outline">See the INSEE-250</a>
+</div>
+</main>
+<div id="lightbox" onclick="this.classList.remove('open')"><img loading="lazy" decoding="async" id="lightbox-img" src=""/></div>
+<script>
+function openLightbox(src) { document.getElementById('lightbox-img').src=src; document.getElementById('lightbox').classList.add('open'); }
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').classList.remove('open');});
+</script>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
+<aside class="mobile-drawer" id="mobile-drawer">
+  <div class="mobile-drawer-header">
+    <img loading="lazy" decoding="async" alt="INSEE UAV" src="/images/logo-insee.png"/>
+    <button class="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Close menu">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+  <div class="mobile-drawer-content">
+    <a class="mobile-drawer-link" href="/en/">Home</a>
+    <div class="mobile-drawer-section">
+      <div class="mobile-drawer-section-title">INSEE Platforms</div>
+      <a class="mobile-drawer-link" href="/en/products/insee-250/">INSEE-250</a>
+      <a class="mobile-drawer-link" href="/en/products/insee-350/">INSEE-350</a>
+      <a class="mobile-drawer-link" href="/en/products/gcs/">INSEE-GCS-01</a>
+    </div>
+    <div class="mobile-drawer-section">
+      <div class="mobile-drawer-section-title">YellowScan LiDAR</div>
+      <a class="mobile-drawer-link amber" href="/en/products/yellowscan/venturer/">Venturer</a>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/mapper-plus/">Mapper+</a>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/mapper-ultra/">Mapper Ultra</a>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/voyager/">Voyager</a>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/navigator/">Navigator</a>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/surveyor-ultra-iii-oem/">Surveyor Ultra III OEM</a>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/explorer/">Explorer</a>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/fly-and-drive/">Fly&amp;Drive</a>
+    </div>
+    <div class="mobile-drawer-section">
+      <div class="mobile-drawer-section-title">YellowScan Accessories &amp; Software</div>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/camera-modules/">Camera Modules</a>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/software/cloudstation/">CloudStation</a>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/software/cloudstation-viewer/">CS Viewer</a>
+      <a class="mobile-drawer-link" href="/en/products/yellowscan/software/livestation/">LiveStation</a>
+    </div>
+    <div class="mobile-drawer-section">
+      <div class="mobile-drawer-section-title">Other Payloads</div>
+      <a class="mobile-drawer-link" href="/en/products/riebo/d2m/">Riebo D2M</a>
+      <a class="mobile-drawer-link" href="/en/products/riebo/r6p/">Riebo R6P</a>
+      <a class="mobile-drawer-link" href="/en/products/gvi/h600/">GVI LiAir H600</a>
+      <a class="mobile-drawer-link" href="/en/products/gvi/h800/">GVI LiAir H800</a>
+      <a class="mobile-drawer-link" href="/en/products/chcnav/aa10/">CHCNav AlphaAir 10</a>
+      <a class="mobile-drawer-link" href="/en/products/sony/ilx-lr1/">Sony ILX-LR1</a>
+      <a class="mobile-drawer-link" href="/en/products/micasense/rededge-p/">MicaSense RedEdge-P</a>
+    </div>
+    <div class="mobile-drawer-section">
+      <div class="mobile-drawer-section-title">Solutions</div>
+      <a class="mobile-drawer-link" href="/en/#solutions">Applications</a>
+      <a class="mobile-drawer-link" href="/en/works/">References / Our Work</a>
+    </div>
+    <a class="mobile-drawer-link" href="/en/news-events/">News &amp; Events</a>
+    <a class="mobile-drawer-link" href="/en/#milestones">About / Our Story</a>
+    <a class="mobile-drawer-link" href="/en/#contact">Contact</a>
+    <div class="mobile-drawer-lang">
+      <a class=" active" href="/en/">EN</a>
+      <a class="" href="/">TH</a>
+    </div>
+    <a class="mobile-drawer-cta" href="/en/#contact" onclick="closeMobileDrawer()">Request Demo</a>
+  </div>
+</aside>
+<script>
+function openMobileDrawer() { document.querySelector('.mobile-drawer').classList.add('open'); document.querySelector('.mobile-drawer-overlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeMobileDrawer() { document.querySelector('.mobile-drawer').classList.remove('open'); document.querySelector('.mobile-drawer-overlay').classList.remove('open'); document.body.style.overflow = ''; }
+</script>
+
+<a href="#contact" onclick="if(window.openDemoModal){openDemoModal();return false;}" class="demo-fab"><span class="material-symbols-outlined" style="font-size:16px;">handshake</span>Request Demo</a>
+
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.lang-toggle-btn.active');
+    if(!btn) return;
+    // Find the OTHER lang toggle (not active) and redirect to its href
+    var container = btn.parentElement;
+    var other = container.querySelector('.lang-toggle-btn:not(.active)');
+    if(other && other.href){
+      e.preventDefault();
+      window.location.href = other.href;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
