@@ -1900,7 +1900,7 @@ function submitForm() {
     <h3 class="text-2xl font-bold text-white uppercase tracking-tighter mb-6">Request a Demo</h3>
     <!-- Netlify Form -->
     <form name="request-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field"
-      onsubmit="handleDemoSubmit(event)" class="space-y-4">
+      onsubmit="handleDemoSubmit(event)" class="space-y-4" data-netlify-recaptcha="true">
       <input type="hidden" name="form-name" value="request-demo"/>
       <p class="hidden"><input name="bot-field"/></p>
       <div class="grid grid-cols-2 gap-4">
@@ -1939,6 +1939,7 @@ function submitForm() {
         <label class="text-[10px] text-on-surface-variant uppercase font-bold">ข้อความเพิ่มเติม / Message</label>
         <textarea name="message" placeholder="รายละเอียดเพิ่มเติม..." class="w-full bg-[#0A1628] border border-outline-variant/20 px-4 py-3 text-white focus:border-primary-container outline-none transition-colors text-sm h-24"></textarea>
       </div>
+      <div data-netlify-recaptcha="true"></div>
       <button type="submit" class="w-full bg-primary-container text-on-primary-container py-4 font-bold uppercase clip-path-angled hover:brightness-110 transition-all mt-2">
         ส่งข้อความ / Send Request →
       </button>
@@ -1975,6 +1976,7 @@ document.addEventListener('keydown', (e) => {
 function handleDemoSubmit(e) {
   e.preventDefault();
   const form = e.target;
+  const rc = form.querySelector('[name="g-recaptcha-response"]'); if (form.hasAttribute('data-netlify-recaptcha') && (!rc || !rc.value)) { alert('กรุณายืนยันที่ช่อง reCAPTCHA ก่อนส่งข้อความ'); return; }
   const data = new FormData(form);
 
   fetch('/', {

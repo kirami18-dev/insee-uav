@@ -1619,7 +1619,7 @@ Request Demo
     <p class="text-[#4FC3F7] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">// REQUEST</p>
     <h3 class="text-2xl font-bold text-[#0A1628] uppercase tracking-tighter mb-2">Request a Demo</h3>
     <p class="text-sm text-[#4A6B80] mb-6">YellowScan Surveyor Ultra III OEM — INSEE UAV</p>
-    <form name="request-demo-surveyor-ultra" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleDemoSubmit(event)" class="space-y-4">
+    <form name="request-demo-surveyor-ultra" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleDemoSubmit(event)" class="space-y-4" data-netlify-recaptcha="true">
       <input type="hidden" name="form-name" value="request-demo-surveyor-ultra"/>
       <p class="hidden"><input name="bot-field"/></p>
       <div class="grid grid-cols-2 gap-4">
@@ -1656,6 +1656,7 @@ Request Demo
         <label class="text-[10px] text-[#4A6B80] uppercase font-bold">Message</label>
         <textarea name="message" placeholder="Tell us more..." class="w-full bg-[#F5FAFF] border border-[#CCE5F5] px-4 py-3 text-[#0A1628] focus:border-[#0084C8] outline-none transition-colors text-sm h-24 rounded-lg"></textarea>
       </div>
+      <div data-netlify-recaptcha="true"></div>
       <button type="submit" class="w-full py-4 font-bold uppercase text-sm rounded-lg hover:brightness-110 transition-all mt-2" style="background: linear-gradient(135deg, #F2A900, #e09800); color: #1B181C;">
         Send Request →
       </button>
@@ -1686,6 +1687,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDemoM
 function handleDemoSubmit(e) {
   e.preventDefault();
   const form = e.target;
+  const rc = form.querySelector('[name="g-recaptcha-response"]'); if (form.hasAttribute('data-netlify-recaptcha') && (!rc || !rc.value)) { alert('Please complete the reCAPTCHA check before sending.'); return; }
   const data = new FormData(form);
   fetch('/', {
     method: 'POST',
