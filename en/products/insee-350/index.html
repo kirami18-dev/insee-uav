@@ -23,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="alternate" hreflang="th" href="https://www.inseeuav.com/products/insee-350/"/>
 <link rel="alternate" hreflang="en" href="https://www.inseeuav.com/en/products/insee-350/"/>
 <link rel="alternate" hreflang="x-default" href="https://www.inseeuav.com/products/insee-350/"/>
-  <meta name="description" content="INSEE-350 Heavy-Lift E-VTOL Fixed-Wing UAV — 3.5m wingspan, 2hr flight time, 5kg payload. Supports YellowScan Voyager Long-Range LiDAR and professional-grade camera payloads."/>
+  <meta name="description" content="INSEE-350 Heavy-Lift E-VTOL Fixed-Wing UAV — 3.5m wingspan, 2hr flight time, 5kg payload. Supports YellowScan Voyager and GVI LiAir H800 Long-Range LiDAR."/>
   <meta name="keywords" content="INSEE-350, Heavy-Lift VTOL UAV, Long-Range Mapping Drone, YellowScan Voyager, LiDAR UAV, INSEE UAV, Thai Sky Vision"/>
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -1035,7 +1035,7 @@ Request Demo
         <div class="feature-card">
           <div class="feature-icon"><span class="material-symbols-outlined">flight_takeoff</span></div>
           <h3>Heavy-Lift Capacity</h3>
-          <p>Carries payloads up to <span class="feature-highlight">5 kilograms</span> — long-range LiDAR, heavy cameras or multi-sensor combinations together — unlocking full-scale Long-Range Survey workflows.</p>
+          <p>Carries payloads up to <span class="feature-highlight">5 kilograms</span> — including long-range LiDAR such as the YellowScan Voyager or GVI LiAir H800 — unlocking full-scale Long-Range Survey workflows.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><span class="material-symbols-outlined">speed</span></div>
@@ -1045,7 +1045,7 @@ Request Demo
         <div class="feature-card">
           <div class="feature-icon"><span class="material-symbols-outlined">photo_camera</span></div>
           <h3>Premium LiDAR Ready</h3>
-          <p>Engineered to carry the <span class="feature-highlight">YellowScan Voyager</span> and <span class="feature-highlight">GVI LiAir H800</span> long-range LiDAR systems — plus Riebo R10P/D2M and multi-sensor cameras.</p>
+          <p>Engineered to carry the <span class="feature-highlight">YellowScan Voyager</span> and <span class="feature-highlight">GVI LiAir H800</span> long-range LiDAR systems for large-area survey.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><span class="material-symbols-outlined">shield</span></div>
@@ -1102,7 +1102,7 @@ Request Demo
           <div style="display: flex; flex-direction: column; gap: 16px;">
             <p style="font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 2px; margin: 0;">Selected Payload</p>
             <!-- Thumbnail grid -->
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;">
               <button type="button" class="cfg-thumb cfg-thumb-active" data-cfg="0" onclick="cfgSelect(0)" style="background: var(--white); border: 2px solid var(--blue); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,132,200,0.15);">
                 <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/voyager-product.webp" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
                 <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">Voyager</span>
@@ -1110,14 +1110,6 @@ Request Demo
               <button type="button" class="cfg-thumb" data-cfg="1" onclick="cfgSelect(1)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; ">
                 <img loading="lazy" decoding="async" src="/images/payloads/gvi-h800/gvi-h800-2.JPG" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
                 <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">GVI H800</span>
-              </button>
-              <button type="button" class="cfg-thumb" data-cfg="2" onclick="cfgSelect(2)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; ">
-                <img loading="lazy" decoding="async" src="/images/payloads/riebo-d2m/riebo-d2m-main-photo.webp" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
-                <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">Riebo D2M</span>
-              </button>
-              <button type="button" class="cfg-thumb" data-cfg="3" onclick="cfgSelect(3)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; ">
-                <img loading="lazy" decoding="async" src="/images/payloads/rededge-p.webp" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
-                <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">RedEdge-P</span>
               </button>
             </div>
             <!-- Info card -->
@@ -1150,14 +1142,10 @@ Request Demo
           const cfgData = [
             { tag: 'YS Partner · Long-Range LiDAR', name: 'YellowScan Voyager', desc: 'Premium long-range LiDAR powered by RIEGL VUX-120 and Applanix AP+ — 100° FOV, 1,250 m laser range and 1 cm accuracy, ideal for corridor mapping and large-scale projects.', weight: '3.5 kg (excl. battery)', usage: 'Corridor / Large-Scale', link: '/en/products/yellowscan/voyager/' },
             { tag: 'GVI · Long-Range LiDAR', name: 'GVI LiAir H800', desc: 'Flagship long-range LiDAR — up to 1 km range, 1,000,000 points/sec and 100° FOV. At 2.2 kg it requires the INSEE-350.', weight: '2.2 kg', usage: 'Long-Range / Large-Area', link: '/en/products/gvi/h800/' },
-            { tag: 'Riebo · Oblique Camera', name: 'Riebo D2M', desc: '5-lens 130 MP oblique camera at just 630 g — captures 5 angles simultaneously to build 1:500-accuracy 3D models without GCPs.', weight: '0.63 kg', usage: 'Cadastral / 3D Model', link: '/en/products/riebo/d2m/' },
-            { tag: 'MicaSense · Multispectral', name: 'MicaSense RedEdge-P', desc: '5-band multispectral camera with a high-resolution panchromatic sensor — for crop-health NDVI analysis, precision agriculture, and forestry survey.', weight: '—', usage: 'Agriculture / NDVI', link: '/en/products/micasense/rededge-p/' },
           ];
           const cfgPhotos = [
             '/images/payloads/yellowscan/voyager-product.webp',
             '/images/payloads/gvi-h800/gvi-h800-2.JPG',
-            '/images/payloads/riebo-d2m/riebo-d2m-main-photo.webp',
-            '/images/payloads/rededge-p.webp',
           ];
           const tag = document.getElementById('cfg-tag');
           const name = document.getElementById('cfg-name');
@@ -1361,9 +1349,6 @@ Request Demo
           <div class="payload-chips">
             <span class="chip">YellowScan Voyager</span>
             <span class="chip">GVI LiAir H800</span>
-            <span class="chip">Riebo R10P Medium-Format</span>
-            <span class="chip">Riebo D2M Oblique</span>
-            <span class="chip">MicaSense RedEdge-P / Altum-PT</span>
           </div>
         </div>
       </div>
@@ -1451,7 +1436,7 @@ Request Demo
         <div class="cta-content">
           <h2>Ready to level up your survey work<br>with the INSEE-350?</h2>
           <p class="cta-desc">
-            Contact the INSEE UAV team — get expert advice, a live flight demo, and end-to-end Heavy-Lift / Long-Range solutions for LiDAR and Multi-sensor Payload missions.
+            Contact the INSEE UAV team — get expert advice, a live flight demo, and end-to-end Heavy-Lift / Long-Range solutions for long-range LiDAR missions.
           </p>
           <div class="cta-buttons">
             <button onclick="openDemoModal()" class="btn-cta-primary">Contact Us Now</button>
@@ -1522,7 +1507,7 @@ Request Demo
         <select name="interest" class="w-full bg-[#F5FAFF] border border-[#CCE5F5] px-4 py-3 text-[#0A1628] focus:border-[#0084C8] outline-none transition-colors text-sm rounded-lg">
           <option>INSEE-350 Platform Demo</option>
           <option>INSEE-350 + YellowScan Voyager Long-Range LiDAR</option>
-          <option>INSEE-350 + Heavy Multi-Sensor Payload</option>
+          <option>INSEE-350 + GVI LiAir H800 Long-Range LiDAR</option>
           <option>Multi-Payload Solution</option>
           <option>Pricing &amp; Purchase</option>
           <option>Other</option>
