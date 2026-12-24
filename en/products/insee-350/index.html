@@ -841,6 +841,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .quick-stats{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-top:-40px;border-left:none!important;border-right:none!important;box-shadow:none!important;}
 .card-cta{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);}
 .btn-primary{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}
+    /* SECTION-BREAK STRIP (dark, point cloud) */
+    .section-break {
+      position: relative; overflow: hidden;
+      width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+      min-height: 320px; display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    .section-break .sb-bg { position: absolute; inset: 0; background-size: cover; background-position: center 40%; }
+    .section-break .sb-ov { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,16,30,.92) 0%, rgba(5,16,30,.6) 50%, rgba(5,16,30,.92) 100%); }
+    .section-break .sb-in { position: relative; z-index: 2; padding: 56px 32px; max-width: 820px; }
+    .section-break .sb-label { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--sky); margin-bottom: 14px; }
+    .section-break h2 { font-size: 46px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; color: #fff; }
+    .section-break h2 .y { color: var(--ys-amber); }
+    .section-break p { font-size: 16px; color: #b9d3e6; margin-top: 14px; }
+    @media (max-width: 768px) { .section-break h2 { font-size: 30px; } }
+
 </style>
 </head>
 
@@ -1039,6 +1054,279 @@ Request Demo
         </div>
       </div>
 
+      <!-- SECTION BREAK: Proven Payloads -->
+      <section class="section-break">
+        <div class="sb-bg" style="background-image:url('/images/payloads/yellowscan/voyager-pointcloud.jpg');"></div>
+        <div class="sb-ov"></div>
+        <div class="sb-in">
+          <div class="sb-label">Proven Payloads</div>
+          <h2>Field-tested with <span class="y">long-range LiDAR</span></h2>
+          <p>YellowScan Voyager · GVI LiAir H800 — flown on the INSEE-350</p>
+        </div>
+      </section>
+
+      <!-- CARD 3.8: CONFIGURATOR (3D airframe + payload picker) -->
+      <div class="section-label"><div class="card-label">Build Your INSEE-350 · Choose Payload</div></div>
+      <div style="background: linear-gradient(135deg, var(--white) 0%, var(--cloud) 100%); border-radius: 0; padding: 40px; border: 1px solid var(--border); box-shadow: 0 4px 24px rgba(0,132,200,0.06); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,132,200,0.08) 0%, transparent 70%); pointer-events: none;"></div>
+        <div class="configurator-grid" style="position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: stretch;">
+          <!-- LEFT: 3D Viewer -->
+          <div id="cfg-viewer" style="position: relative; background: linear-gradient(160deg, #f0f7ff 0%, #ffffff 60%, #e8f4ff 100%); border-radius: 0; overflow: hidden; border: 1px solid var(--border); min-height: 460px;">
+            <canvas id="cfg-3d-canvas" class="configurator-viewer" style="width: 100%; height: 100%; display: block; cursor: grab;"></canvas>
+            <!-- HUD brackets -->
+            <div style="position: absolute; top: 16px; left: 16px; width: 24px; height: 24px; border-top: 2px solid var(--blue); border-left: 2px solid var(--blue); pointer-events: none;"></div>
+            <div style="position: absolute; top: 16px; right: 16px; width: 24px; height: 24px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue); pointer-events: none;"></div>
+            <div style="position: absolute; bottom: 16px; left: 16px; width: 24px; height: 24px; border-bottom: 2px solid var(--blue); border-left: 2px solid var(--blue); pointer-events: none;"></div>
+            <div style="position: absolute; bottom: 16px; right: 16px; width: 24px; height: 24px; border-bottom: 2px solid var(--blue); border-right: 2px solid var(--blue); pointer-events: none;"></div>
+            <div style="position: absolute; bottom: 14px; right: 14px; display: flex; flex-direction: column; gap: 8px; z-index: 12;"><button type="button" onclick="cfgFullscreen()" aria-label="Fullscreen" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: rgba(10,22,40,0.82); border: 1px solid rgba(79,195,247,0.5); color: #fff; cursor: pointer; backdrop-filter: blur(4px); transition: background 0.2s;" onmouseover="this.style.background='rgba(0,132,200,0.9)'" onmouseout="this.style.background='rgba(10,22,40,0.82)'"><span class="material-symbols-outlined" style="font-size: 20px;">fullscreen</span></button>
+              <button type="button" onclick="cfgZoom(-1)" aria-label="Zoom in" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: rgba(10,22,40,0.82); border: 1px solid rgba(79,195,247,0.5); color: #fff; cursor: pointer; backdrop-filter: blur(4px); transition: background 0.2s;" onmouseover="this.style.background='rgba(0,132,200,0.9)'" onmouseout="this.style.background='rgba(10,22,40,0.82)'"><span class="material-symbols-outlined" style="font-size: 20px;">zoom_in</span></button>
+              <button type="button" onclick="cfgZoom(1)" aria-label="Zoom out" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: rgba(10,22,40,0.82); border: 1px solid rgba(79,195,247,0.5); color: #fff; cursor: pointer; backdrop-filter: blur(4px); transition: background 0.2s;" onmouseover="this.style.background='rgba(0,132,200,0.9)'" onmouseout="this.style.background='rgba(10,22,40,0.82)'"><span class="material-symbols-outlined" style="font-size: 20px;">zoom_out</span></button>
+            </div>
+            <!-- Drag hint -->
+            <div style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: rgba(10,22,40,0.78); color: white; padding: 5px 14px; border-radius: 100px; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; backdrop-filter: blur(4px); pointer-events: none; display: flex; align-items: center; gap: 6px;">
+              <span class="material-symbols-outlined" style="font-size: 13px;">drag_pan</span>
+              Drag to rotate · Scroll to zoom
+            </div>
+            <!-- Payload floating preview (inside scene) -->
+            <div id="cfg-payload-float" style="position: absolute; bottom: 24px; left: 24px; width: 110px; height: 110px; background: rgba(255,255,255,0.92); border: 1px solid rgba(0,132,200,0.25); border-radius: 0; padding: 8px; box-shadow: 0 8px 24px rgba(0,132,200,0.18); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; transition: opacity 0.3s; pointer-events: none;">
+              <img loading="lazy" decoding="async" id="cfg-payload-img" src="/images/payloads/yellowscan/voyager-product.webp" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;"/>
+            </div>
+            <!-- Loading hint -->
+            <div id="cfg-loading" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: var(--blue); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">
+              <span class="material-symbols-outlined" style="font-size: 18px; margin-right: 6px; animation: cfgSpin 1.5s linear infinite;">progress_activity</span>
+              Loading 3D Model...
+            </div>
+            <style>@keyframes cfgSpin { to { transform: rotate(360deg); } } #cfg-3d-canvas { cursor: grab; } #cfg-3d-canvas:active { cursor: grabbing; } #cfg-viewer:fullscreen { width: 100vw; height: 100vh; } #cfg-viewer:-webkit-full-screen { width: 100vw; height: 100vh; }</style>
+          </div>
+          <!-- RIGHT: Payload Picker + Info -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <p style="font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 2px; margin: 0;">Selected Payload</p>
+            <!-- Thumbnail grid -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+              <button type="button" class="cfg-thumb cfg-thumb-active" data-cfg="0" onclick="cfgSelect(0)" style="background: var(--white); border: 2px solid var(--blue); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,132,200,0.15);">
+                <img loading="lazy" decoding="async" src="/images/payloads/yellowscan/voyager-product.webp" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">Voyager</span>
+              </button>
+              <button type="button" class="cfg-thumb" data-cfg="1" onclick="cfgSelect(1)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; ">
+                <img loading="lazy" decoding="async" src="/images/payloads/gvi-h800/gvi-h800-2.JPG" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">GVI H800</span>
+              </button>
+              <button type="button" class="cfg-thumb" data-cfg="2" onclick="cfgSelect(2)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; ">
+                <img loading="lazy" decoding="async" src="/images/payloads/riebo-d2m/riebo-d2m-main-photo.webp" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">Riebo D2M</span>
+              </button>
+              <button type="button" class="cfg-thumb" data-cfg="3" onclick="cfgSelect(3)" style="background: var(--white); border: 2px solid var(--border); border-radius: 0; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s; ">
+                <img loading="lazy" decoding="async" src="/images/payloads/rededge-p.webp" alt="" style="width: 100%; height: 50px; object-fit: contain;"/>
+                <span style="font-size: 9px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.2;">RedEdge-P</span>
+              </button>
+            </div>
+            <!-- Info card -->
+            <div style="background: var(--white); border-radius: 0; padding: 18px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; flex: 1;">
+              <span id="cfg-tag" style="display: inline-block; background: rgba(242,169,0,0.12); color: #B07900; padding: 4px 10px; border-radius: 100px; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; align-self: flex-start; transition: opacity 0.3s;">YS Partner · Long-Range LiDAR</span>
+              <h3 id="cfg-name" style="font-size: 20px; font-weight: 700; color: var(--navy); margin: 0; letter-spacing: -0.5px; transition: opacity 0.3s;">YellowScan Voyager</h3>
+              <p id="cfg-desc" style="font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0; transition: opacity 0.3s;">Premium long-range LiDAR powered by RIEGL VUX-120 and Applanix AP+ — 100° FOV, 1,250 m laser range and 1 cm accuracy, ideal for corridor mapping and large-scale projects.</p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); margin-top: 4px;">
+                <div>
+                  <p style="font-size: 9px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Weight</p>
+                  <p id="cfg-weight" style="font-size: 13px; color: var(--navy); font-weight: 700; transition: opacity 0.3s;">3.5 kg (excl. battery)</p>
+                </div>
+                <div>
+                  <p style="font-size: 9px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Best For</p>
+                  <p id="cfg-usage" style="font-size: 13px; color: var(--navy); font-weight: 700; transition: opacity 0.3s;">Corridor / Large-Scale</p>
+                </div>
+              </div>
+              <a id="cfg-link" href="/en/products/yellowscan/voyager/" class="btn btn-primary" style="text-align: center; font-size: 13px; padding: 12px; transition: opacity 0.3s;">
+                View Details
+                <span class="material-symbols-outlined" style="font-size: 15px;">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <p style="font-size: 11px; color: var(--muted); text-align: center; margin-top: 20px; font-style: italic;">* Interactive — rotate and zoom the INSEE-350 airframe. Payloads are shown as product photos, not mounted on the 3D model.</p>
+      </div>
+      <!-- Configurator JS: payload data + thumb logic -->
+      <script>
+        (function() {
+          const cfgData = [
+            { tag: 'YS Partner · Long-Range LiDAR', name: 'YellowScan Voyager', desc: 'Premium long-range LiDAR powered by RIEGL VUX-120 and Applanix AP+ — 100° FOV, 1,250 m laser range and 1 cm accuracy, ideal for corridor mapping and large-scale projects.', weight: '3.5 kg (excl. battery)', usage: 'Corridor / Large-Scale', link: '/en/products/yellowscan/voyager/' },
+            { tag: 'GVI · Long-Range LiDAR', name: 'GVI LiAir H800', desc: 'Flagship long-range LiDAR — up to 1 km range, 1,000,000 points/sec and 100° FOV. At 2.2 kg it requires the INSEE-350.', weight: '2.2 kg', usage: 'Long-Range / Large-Area', link: '/en/products/gvi/h800/' },
+            { tag: 'Riebo · Oblique Camera', name: 'Riebo D2M', desc: '5-lens 130 MP oblique camera at just 630 g — captures 5 angles simultaneously to build 1:500-accuracy 3D models without GCPs.', weight: '0.63 kg', usage: 'Cadastral / 3D Model', link: '/en/products/riebo/d2m/' },
+            { tag: 'MicaSense · Multispectral', name: 'MicaSense RedEdge-P', desc: '5-band multispectral camera with a high-resolution panchromatic sensor — for crop-health NDVI analysis, precision agriculture, and forestry survey.', weight: '—', usage: 'Agriculture / NDVI', link: '/en/products/micasense/rededge-p/' },
+          ];
+          const cfgPhotos = [
+            '/images/payloads/yellowscan/voyager-product.webp',
+            '/images/payloads/gvi-h800/gvi-h800-2.JPG',
+            '/images/payloads/riebo-d2m/riebo-d2m-main-photo.webp',
+            '/images/payloads/rededge-p.webp',
+          ];
+          const tag = document.getElementById('cfg-tag');
+          const name = document.getElementById('cfg-name');
+          const desc = document.getElementById('cfg-desc');
+          const weight = document.getElementById('cfg-weight');
+          const usage = document.getElementById('cfg-usage');
+          const link = document.getElementById('cfg-link');
+          const payloadImg = document.getElementById('cfg-payload-img');
+          const payloadFloat = document.getElementById('cfg-payload-float');
+          const thumbs = document.querySelectorAll('.cfg-thumb');
+          window.cfgSelect = function(idx) {
+            const d = cfgData[idx];
+            [tag, name, desc, weight, usage, link].forEach(el => el.style.opacity = '0');
+            setTimeout(() => {
+              tag.textContent = d.tag;
+              name.textContent = d.name;
+              desc.textContent = d.desc;
+              weight.textContent = d.weight;
+              usage.textContent = d.usage;
+              link.href = d.link;
+              [tag, name, desc, weight, usage, link].forEach(el => el.style.opacity = '1');
+            }, 220);
+            payloadFloat.style.opacity = '0';
+            setTimeout(() => { payloadImg.src = cfgPhotos[idx]; payloadFloat.style.opacity = '1'; }, 220);
+            thumbs.forEach((t, i) => {
+              if (i === idx) {
+                t.style.borderColor = 'var(--blue)';
+                t.style.boxShadow = '0 4px 12px rgba(0,132,200,0.15)';
+                t.classList.add('cfg-thumb-active');
+              } else {
+                t.style.borderColor = 'var(--border)';
+                t.style.boxShadow = 'none';
+                t.classList.remove('cfg-thumb-active');
+              }
+            });
+          };
+          thumbs.forEach(t => {
+            t.addEventListener('mouseenter', () => {
+              if (!t.classList.contains('cfg-thumb-active')) {
+                t.style.borderColor = 'rgba(0,132,200,0.4)';
+                t.style.transform = 'translateY(-2px)';
+              }
+            });
+            t.addEventListener('mouseleave', () => {
+              if (!t.classList.contains('cfg-thumb-active')) {
+                t.style.borderColor = 'var(--border)';
+                t.style.transform = '';
+              }
+            });
+          });
+        })();
+      </script>
+      <!-- Three.js importmap + scene for configurator canvas -->
+      <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+      </script>
+      <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+        import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        const canvas = document.getElementById('cfg-3d-canvas');
+        function initViewer() {
+          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(window.devicePixelRatio);
+          renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.2;
+          renderer.outputColorSpace = THREE.SRGBColorSpace;
+          const scene = new THREE.Scene();
+          // Simulator environment: sky-gradient background + faded ground grid
+          const bgCanvas = document.createElement('canvas'); bgCanvas.width = 16; bgCanvas.height = 256;
+          const bgCtx = bgCanvas.getContext('2d');
+          const bgGrad = bgCtx.createLinearGradient(0, 0, 0, 256);
+          bgGrad.addColorStop(0, '#cfe6fb'); bgGrad.addColorStop(0.55, '#eef6fd'); bgGrad.addColorStop(1, '#dbe8f3');
+          bgCtx.fillStyle = bgGrad; bgCtx.fillRect(0, 0, 16, 256);
+          const bgTex = new THREE.CanvasTexture(bgCanvas); bgTex.colorSpace = THREE.SRGBColorSpace;
+          scene.background = bgTex;
+          scene.fog = new THREE.Fog(0xdbe8f3, 11, 30);
+          const grid = new THREE.GridHelper(80, 80, 0x8fb8dd, 0xbfd8ef);
+          grid.material.transparent = true; grid.material.opacity = 0.35; grid.position.y = -3.0;
+          scene.add(grid);
+          const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+          camera.position.set(0, 1, 6);
+          const controls = new OrbitControls(camera, renderer.domElement);
+          controls.enableDamping = true;
+          controls.dampingFactor = 0.05;
+          controls.autoRotate = true;
+          controls.autoRotateSpeed = 1.2;
+          controls.enablePan = false;
+          controls.minDistance = 1.2;
+          controls.maxDistance = 12;
+          window.cfgZoom = function(dir) {
+            const off = camera.position.clone().sub(controls.target);
+            let d = off.length() * (dir > 0 ? 1.25 : 1/1.25);
+            d = Math.min(controls.maxDistance, Math.max(controls.minDistance, d));
+            off.setLength(d); camera.position.copy(controls.target).add(off); controls.update();
+          };
+          new RGBELoader().setPath('/images/models/insee-005/').load('3 point beige.hdr', (tex) => {
+            tex.mapping = THREE.EquirectangularReflectionMapping;
+            scene.environment = tex;
+          });
+          scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+          const dirLight = new THREE.DirectionalLight(0x4fc3f7, 2);
+          dirLight.position.set(5, 10, 5);
+          scene.add(dirLight);
+          const dracoLoader = new DRACOLoader();
+          dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+          const gltfLoader = new GLTFLoader();
+          gltfLoader.setDRACOLoader(dracoLoader);
+          const modelRoot = new THREE.Group();
+          scene.add(modelRoot);
+          const loaderEl = document.getElementById('cfg-loading');
+          gltfLoader.load('/images/models/INSEE-350_web.glb', (gltf) => {
+            modelRoot.add(gltf.scene);
+            const box = new THREE.Box3().setFromObject(modelRoot);
+            const center = box.getCenter(new THREE.Vector3());
+            const size = box.getSize(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z);
+            const scale = 6 / maxDim;
+            modelRoot.scale.setScalar(scale);
+            modelRoot.position.sub(center.multiplyScalar(scale));
+            if (loaderEl) loaderEl.style.display = 'none';
+          });
+          function onResize() {
+            const host = canvas.parentElement;              // #cfg-viewer (fills screen in fullscreen)
+            const w = host.clientWidth, h = host.clientHeight;
+            if (!w || !h) return;
+            renderer.setSize(w, h, false);
+            canvas.style.width = '100%';                    // undo pixel size baked in at init
+            canvas.style.height = '100%';
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+          }
+          window.addEventListener('resize', onResize);
+          onResize();
+          const cfgViewer = document.getElementById('cfg-viewer');
+          window.cfgFullscreen = function() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+              (cfgViewer.requestFullscreen || cfgViewer.webkitRequestFullscreen).call(cfgViewer);
+            } else {
+              (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            }
+          };
+          function fsRefit(){ onResize(); requestAnimationFrame(onResize); setTimeout(onResize, 120); setTimeout(onResize, 360); }
+          document.addEventListener('fullscreenchange', fsRefit);
+          document.addEventListener('webkitfullscreenchange', fsRefit);
+          function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+          }
+          animate();
+        }
+        // Load the model (~2.4 MB) and HDR (~5.6 MB) only when the viewer is about to be seen
+        if (canvas) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) { io.disconnect(); initViewer(); }
+          }, { rootMargin: '400px' });
+          io.observe(canvas);
+        }
+      </script>
+
       <!-- CARD 4: TECHNICAL SPECS -->
       <div class="section-label"><div class="card-label">Technical Specifications</div></div>
       <div class="card-specs">
@@ -1050,7 +1338,7 @@ Request Demo
           <div>
             <div class="spec-row"><span class="spec-key">Type</span><span class="spec-val">eVTOL Fixed-Wing</span></div>
             <div class="spec-row"><span class="spec-key">Wingspan</span><span class="spec-val">3,500 mm</span></div>
-            <div class="spec-row"><span class="spec-key">Length</span><span class="spec-val">1,260 mm</span></div>
+            <div class="spec-row"><span class="spec-key">Length</span><span class="spec-val">1,890 mm</span></div>
             <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">Carbon Fiber + Fiberglass</span></div>
             <div class="spec-row"><span class="spec-key">MTOW</span><span class="spec-val">32 kg (incl. batteries)</span></div>
             <div class="spec-row"><span class="spec-key">Max Payload</span><span class="spec-val">5 kg</span></div>
